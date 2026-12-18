@@ -13,7 +13,7 @@
   />
   <link rel="manifest" href="manifest.webmanifest" /><meta
     name="theme-color"
-    content="#090a18"
+    content="#281b1e"
   /><link rel="icon" href="icon.svg" /><style>
     dialog img {
       max-width: 100%;
@@ -201,7 +201,7 @@
       position: relative;
       min-height: 77px;
     }
-    .pass .orbitArt {
+    .pass .cupArt {
       width: 125px;
       flex-shrink: 0;
       margin: -8px -15px -8px -6px;
@@ -284,7 +284,7 @@
       font-size: 15px;
       max-width: 380px;
     }
-    .mission .orbitArt {
+    .mission .cupArt {
       max-width: 430px;
       margin: auto;
     }
@@ -292,61 +292,7 @@
       max-width: 230px;
       margin: auto;
     }
-    .planet {
-      display: grid;
-      place-items: center;
-      position: relative;
-      width: 49px;
-      flex-shrink: 0;
-      height: 52px;
-      --a: #b383ff;
-      --b: #4c29af;
-      --ring: -32deg;
-    }
-    .planet i {
-      display: block;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 27% 20%,
-        #fff,
-        var(--a) 18%,
-        var(--b) 51%,
-        #130f28 78%
-      );
-      box-shadow:
-        0 0 18px color-mix(in srgb, var(--a) 26%, transparent),
-        inset -1px -1px 3px var(--a);
-    }
-    .planet:after {
-      content: "";
-      position: absolute;
-      width: 47px;
-      height: 13px;
-      border: 1.7px solid var(--a);
-      border-top-color: transparent;
-      transform: rotate(var(--ring));
-      border-radius: 50%;
-    }
-    .planet.p1 {
-      --a: #75ede3;
-      --b: #067491;
-      --ring: 26deg;
-    }
-    .planet.p2 {
-      --a: #ffad99;
-      --b: #aa417b;
-      --ring: 5deg;
-    }
-    .planet.p3 {
-      --a: #8bbfff;
-      --b: #4f48c6;
-      --ring: -55deg;
-    }
-    dialog .planet {
-      float: left;
-    }
+
     input,
     select {
       color: white;
@@ -389,7 +335,7 @@
         border-color: #393659;
         gap: 10px;
       }
-      .pass .orbitArt {
+      .pass .cupArt {
         width: 110px;
       }
       .pass .summary {
@@ -406,7 +352,7 @@
       }
     }
     @media (max-width: 366px) {
-      .pass .orbitArt {
+      .pass .cupArt {
         width: 85px;
       }
       .pass .summary {
@@ -470,11 +416,11 @@
       top: 45%;
       width: 90vmin;
       aspect-ratio: 1;
-      border: 1px solid #89ffea;
+      border: 1px solid #ffcd72;
       border-radius: 50%;
       background:
         repeating-radial-gradient(circle, #78fae521 0 1px, transparent 2px 12%),
-        conic-gradient(transparent 65%, #89ffea52, #89ffea);
+        conic-gradient(transparent 65%, #ffcd7252, #ffcd72);
       opacity: 0;
       animation: scanCity 1s ease-out;
     }
@@ -530,7 +476,7 @@
     .receipt {
       margin-bottom: 22px;
     }
-    .receipt .orbitArt {
+    .receipt .cupArt {
       max-width: 290px;
     }
     @keyframes sweep {
@@ -667,7 +613,7 @@
   <header>
     <div class="wrap">
       <button class="brand" onclick="go(0)">
-        <i data-lucide="orbit"></i>فنجون
+        <i data-lucide="coffee"></i>فنجون
       </button>
       <nav></nav>
     </div>

@@ -48,7 +48,7 @@ function drawMap() {
   streets.forEach((lines, i) => {
     const style = {
       interactive: false,
-      color: ["#154048", "#4285b0", "#262746", "#44426d"][i],
+      color: ["#475443", "#63958e", "#4b3636", "#775453"][i],
       weight: [1, 6, 1.4, 3.2][i],
       fillOpacity: 0.85,
     };

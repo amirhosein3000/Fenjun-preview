@@ -1,55 +1,57 @@
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
-const orbitCount = () => Math.min(3, s.visits.length);
+const visitCount = () => Math.min(3, s.visits.length);
 const soldOut = () => !s.left && !pending(0, "gift") && !s.free;
-function orbitTitle() {
-  if (s.free) return "مدار کامل شد!";
+function rewardTitle() {
+  if (s.free) return "جایزه‌ات رو گرفتی!";
   if (soldOut()) return "ظرفیت جایزه تکمیل شده";
   if (ready()) return "قهوه‌ات آماده‌ست!";
-  return orbitCount()
-    ? num(3 - orbitCount()) + " کافه دیگه تا قهوه رایگان"
+  return visitCount()
+    ? num(3 - visitCount()) + " کافه دیگه تا قهوه رایگان"
     : "۳ کافه، یک قهوه رایگان";
 }
 function segments() {
-  return `<span class="segments" role="img" aria-label="${num(orbitCount())} از ۳ کافه">${repeat(3, (i) => '<i class="' + (i < orbitCount() ? "lit" : "") + '"></i>')}</span>`;
+  return `<span class="segments" role="img" aria-label="${num(visitCount())} از ۳ کافه">${repeat(3, (i) => '<i class="' + (i < visitCount() ? "lit" : "") + '"></i>')}</span>`;
 }
-function orbitArt() {
-  const n = orbitCount();
-  return `<svg class="orbitArt" viewBox="0 0 360 218" aria-hidden="true">
- <defs>
- <linearGradient id="titanium"><stop stop-color="#5332a3"/><stop offset=".12" stop-color="#9296ff"/><stop offset=".21" stop-color="#eef6ff"/><stop offset=".39" stop-color="#b6a4ff"/><stop offset=".66" stop-color="#6c49ee"/><stop offset=".83" stop-color="#301b83"/><stop offset="1" stop-color="#70faff"/></linearGradient>
- <linearGradient id="lid" x2="0.1" y2="1"><stop stop-color="#eae6ff"/><stop offset=".28" stop-color="#9077f1"/><stop offset=".38" stop-color="#221349"/><stop offset=".7" stop-color="#7468c9"/><stop offset="1" stop-color="#14102d"/></linearGradient>
- <linearGradient id="beam"><stop stop-color="#81ffef"/><stop offset=".5" stop-color="#f8eeff"/><stop offset="1" stop-color="#986dff"/></linearGradient>
- <radialGradient id="aura"><stop stop-color="#8060ff" stop-opacity=".58"/><stop offset="1" stop-color="#7042ee" stop-opacity="0"/></radialGradient>
- <pattern id="wire" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke="#887dff" fill="none" opacity=".18"/></pattern>
- </defs>
- <ellipse cx="180" cy="111" rx="177" ry="110" fill="url(#aura)"/>
- <rect width="360" height="218" fill="url(#wire)"/>
- ${repeat(58, (i) => `<circle cx="${(i * 113) % 360}" cy="${(i * i * 7 + 27) % 209}" r="${i % 5 === 0 ? 1.1 : 0.55}" fill="#ceceff" opacity=".68"/>`)}
- <g fill="none" stroke="#a29afa" stroke-width=".8" opacity=".55"><circle cx="180" cy="110" r="95" stroke-dasharray="1 6"/><ellipse cx="180" cy="110" rx="148" ry="58" transform="rotate(18 180 110)"/><ellipse cx="180" cy="110" rx="156" ry="52" transform="rotate(-16 180 110)"/></g>
- <g class="levitate"><g transform="rotate(12 180 110)">
- <path d="M131 65L145 170Q179 184 215 170L229 65" fill="url(#titanium)" stroke="#d3d9ff"/>
- <path d="M134 83Q180 98 226 83L220 137Q180 151 140 137Z" fill="#130f39" opacity=".86"/>
- <path d="M128 56L135 42Q180 30 225 42L232 56L237 60V69Q180 86 123 69V60Z" fill="url(#lid)" stroke="#bbbaff"/>
- <ellipse cx="180" cy="43" rx="44" ry="6" fill="url(#titanium)"/>
- <path d="M125 60Q180 75 235 60M145 164Q179 177 215 164" fill="none" stroke="#c1fcff" stroke-width="2"/>
- <g transform="translate(180 116)" fill="none" stroke="url(#beam)" stroke-width="2.4"><circle r="12"/><ellipse rx="23" ry="6" transform="rotate(-35)"/></g>
- </g></g>
- <path d="M30 153C50 214 344 124 330 67" stroke="url(#beam)" stroke-width="1.7" fill="none"/>
- ${[
-   [305, 108],
-   [168, 164],
-   [46, 166],
- ]
-   .map(
-     ([x, y], i) =>
-       `<g transform="translate(${x} ${y})" class="node ${n > i ? "on" : ""}"><circle r="13" fill="#140f30" stroke="currentColor"/><path d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9" fill="currentColor"/></g>`,
-   )
-   .join("")}
+function cupDrawing(i, fill = 3, smile = true) {
+  const color = ["#ff958d", "#a9d8b0", "#ffca54", "#a3cffa"][i % 4];
+  return `<g stroke="#321e21" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-50 -54L-38 62Q0 73 38 62L50 -54Z" fill="#fffae7"/>
+ ${fill ? `<path d="M-${38 + 3.5 * fill} ${60 - fill * 36} q20 -8 ${38 + 3.5 * fill} 0t${38 + 3.5 * fill} 0L37 61Q0 71-37 61Z" fill="${color}" stroke="none"/>` : ""}
+ <path d="M-49-49Q0-40 49-49M-37 55Q0 64 37 55" stroke-width="2" fill="none"/>
+ <path d="M-56-51V-61L-49-65L-44-78Q0-84 44-78L49-65L56-61V-51Q0-43-56-51Z" fill="#382126"/>
+ <path d="M-43-64Q0-60 43-64M-35-73L4-75" stroke="#fff1d2" stroke-width="2"/>
+ ${
+   smile
+     ? `<g transform="translate(0 1)">
+ <ellipse cx="-24" cy="10" rx="8" ry="5" fill="#ee5b50" stroke="none"/><ellipse cx="24" cy="10" rx="8" ry="5" fill="#ee5b50" stroke="none"/>
+ <path d="M-16 -8v5M16 -8v5M-10 9Q0 25 10 9" fill="none" stroke-width="5"/></g>`
+     : `<path d="M-23-4q7-11 14 0M9-4q7-11 14 0M-13 9q13 28 26 0Z" fill="#321e21"/>`
+ }
+ </g>`;
+}
+function cheers(matched = false) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="sky" viewBox="0 0 400 240" aria-hidden="true">
+ <g fill="#482720" opacity=".14"><ellipse cx="114" cy="211" rx="60" ry="7"/><ellipse cx="286" cy="211" rx="60" ry="7"/></g>
+ ${[0, 1].map((i) => `<g transform="translate(${i ? 279 : 121} 133)"><g class="twin t${i}"><g transform="rotate(${(i ? -1 : 1) * (matched ? 20 : 11)})">${cupDrawing(i, 3, !matched)}</g></g></g>`).join("")}
+ <g transform="translate(200 0)"><g class="nova">
+ <path d="M0 61C-44 36-19 9 0 30C19 9 44 36 0 61" fill="#f54242" stroke="#321e21" stroke-width="3"/>
+ <path d="M-34 40l-12-9m80 9 12-9M0 14V6" fill="none" stroke="#321e21" stroke-width="4" stroke-linecap="round"/></g></g>
+ <g fill="none" stroke="#492423" stroke-width="3.5" stroke-linecap="round"><path d="M45 99l-17-4M43 112l-10 4M355 99l17-4M357 112l10 4"/></g>
+ ${matched ? repeat(22, (i) => `<path d="M0 0l4 7" transform="translate(${i % 2 === 0 ? 18 + i * 4 : 380 - i * 4} ${((i * 53) % 179) + 14}) rotate(${i * 35})" stroke="${["#d72f33", "#35876c", "#fca035"][i % 3]}" stroke-width="4"/>`) : ""}
  </svg>`;
 }
+function cupArt() {
+  const n = visitCount();
+  return `<svg class="cupArt" viewBox="0 0 310 204" aria-hidden="true">
+ <ellipse cx="155" cy="185" rx="70" ry="7" fill="#552014" opacity=".15"/>
+ <g class="pour"><g transform="translate(155 108) rotate(-8)">${cupDrawing(n === 3 ? 2 : 0, n, n !== 3)}</g></g>
+ ${repeat(3, (i) => `<g transform="translate(${[66, 243, 235][i]} ${[76, 58, 136][i]}) rotate(${[-32, 30, -15][i]})" fill="${n > i ? "#422624" : "none"}" stroke="#422624" stroke-width="3"><ellipse rx="12" ry="18"/><path d="M1-15C-10-6 10 6-1 15" fill="none" stroke="${n > i ? "#ffe9b9" : "#422624"}"/></g>`)}
+ </svg>`;
+}
+
 function hero() {
-  return `<section class="mission ${ready() ? "gold" : ""}"><div class="row"><h2>${icon("orbit")} مدار قهوه</h2><b>${num(orbitCount())} از ۳ کافه</b></div>${orbitArt()}${segments()}<h1>${orbitTitle()}</h1><p>${s.free ? "قهوه‌ات رو گرفتی." : soldOut() ? "فعلاً قهوه رایگان نداریم. تخفیف کافه‌ها رو روی نقشه ببین." : ready() ? "کد جایزه رو موقع سفارش به صندوق‌دار نشون بده." : "از سه کافه متفاوت خرید کن. با هر خرید تأییدشده، یک ستاره روشن می‌شه."}</p><button class="primary" onclick="${soldOut() ? "go(0)" : ready() ? "go(2)" : "go(0);setFilter(1);radar()"}">${icon(ready() ? "gift" : "radar")}${soldOut() ? "دیدن نقشه" : ready() ? "جوایز من" : "پیدا کردن کافه بعدی"}</button></section>`;
+  return `<section class="mission ${ready() ? "gold" : ""}"><div class="row"><h2>${icon("coffee")} قهوه مهمون ما</h2><b>${num(visitCount())} از ۳ کافه</b></div>${cupArt()}${segments()}<h1>${rewardTitle()}</h1><p>${s.free ? "قهوه‌ات رو گرفتی." : soldOut() ? "فعلاً قهوه رایگان نداریم. تخفیف کافه‌ها رو روی نقشه ببین." : ready() ? "کد جایزه رو موقع سفارش به صندوق‌دار نشون بده." : "از سه کافه متفاوت خرید کن. با هر خرید تأییدشده، فنجونت پرتر می‌شه."}</p><button class="primary" onclick="${soldOut() ? "go(0)" : ready() ? "go(2)" : "go(0);setFilter(1);radar()"}">${icon(ready() ? "gift" : "shuffle")}${soldOut() ? "دیدن نقشه" : ready() ? "جوایز من" : "پیدا کردن کافه بعدی"}</button></section>`;
 }
 function shop(i) {
-  return `<span class="planet p${i % 4}" aria-hidden="true"><i></i></span>`;
+  return `<span class="cafeMark m${i % 4}" aria-hidden="true">${icon(["coffee", "croissant", "cup-soda", "cake-slice", "bean", "milk", "gamepad-2", "cookie", "coffee", "sandwich"][i % 10])}</span>`;
 }

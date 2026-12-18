@@ -348,3 +348,381 @@
   right: -3px;
   border-radius: 50%;
 }
+
+body {
+  --paper: #fff8e9;
+  --ice: #a9282c;
+  --edge: #e6d9c6;
+  --violet: #a9282c;
+  background: #f8eedc;
+  color: #342023;
+  color-scheme: light;
+}
+header,
+nav,
+.atlas {
+  background: #281b1e;
+}
+header {
+  border: 0;
+}
+.brand,
+.brand svg,
+nav .active,
+nav .scan {
+  color: #ffdc91;
+}
+nav button {
+  color: #e0caba;
+}
+nav .active span {
+  background: #593631;
+}
+nav .scan span {
+  background: #ffcf65;
+  border-color: #281b1e;
+  box-shadow: none;
+}
+#map {
+  background: #302225;
+  background-image: none;
+}
+.floating button,
+.recenter,
+.leaflet-control-zoom a {
+  background: #281b1e;
+  border-color: #684a41;
+  color: #fff4d9;
+}
+.floating svg,
+.recenter svg,
+.floating small,
+.place {
+  color: #ffe8b6;
+}
+.pin span,
+.pin:before {
+  background: #d64435;
+  color: #fff6e6;
+  border-color: #ffe7c0;
+  box-shadow:
+    0 0 0 4px #f6956538,
+    0 4px 8px #19050566;
+}
+.pin.collected span,
+.pin.collected:before,
+.pin.target span {
+  background: #a2e4ae;
+  color: #19281f;
+  box-shadow: 0 0 0 5px #84d9a125;
+  border-color: #ceffd8;
+}
+.pin b,
+.pin.dense b,
+.pin.dense:hover b,
+.pin.dense.target b {
+  background: #241618ed;
+  color: #fff1cf;
+}
+.pin:after {
+  background: #fbc489;
+}
+.radar,
+.radar:hover {
+  background: #ffcf65;
+  color: #311d21;
+  box-shadow: 0 4px 14px #130a0830;
+}
+.pick {
+  border-color: #d6ab76;
+  background: var(--paper);
+}
+.handle span {
+  background: #d9bd9e;
+}
+small,
+.note,
+.muted,
+.card .visit small,
+.visit small small,
+.hint,
+.panel p,
+.duotext p,
+dialog p,
+.savedOrbit small,
+.choices small,
+.duohead small,
+.duohead button,
+.refs a {
+  color: #74504a;
+}
+.card,
+.savedOrbit,
+.actions button + button,
+#matches button + button,
+.listing {
+  border-color: var(--edge);
+}
+.card button:not(.visit) {
+  color: #865c53;
+}
+.filters button,
+.secondary,
+.downloadStory,
+.choices button {
+  color: #342023;
+  background: #f5e9d8;
+  border-color: #e4d3bb;
+}
+.filters .active,
+.filters button:hover {
+  background: #382227;
+  color: #fff8e9;
+}
+button:hover,
+.card:hover,
+.card.focus {
+  background: #f6e2ca;
+}
+.pass button,
+.mission,
+.gold,
+.cosmos,
+.reveal {
+  color: #321e21;
+  background: #ffda8b;
+  border: 1px solid #502820;
+  box-shadow: 0 3px #442522;
+}
+.pass button:hover {
+  background: #ffdb91;
+}
+.pass .summary small,
+.pass button > svg,
+.duohead svg,
+.directions,
+.duoLink,
+.duotext small,
+.sale,
+.gold h1,
+.gold .row b,
+.gold h2 svg,
+.mission b,
+.mission h2 svg,
+.chosen small {
+  color: #98242a;
+}
+.pass .cupArt {
+  height: 63px;
+}
+.pass button {
+  padding-block: 10px;
+}
+.segments i {
+  background: #f9edcd;
+}
+.segments .lit,
+.gold .lit {
+  background: #c33230;
+  box-shadow: none;
+}
+.mission .cupArt {
+  max-height: 230px;
+}
+.mission p,
+.cosmos p,
+.cosmos > small,
+.duotools button,
+.planInfo,
+.planInfo button {
+  color: #51302b;
+}
+.mission h1,
+.cosmos h1 {
+  font-weight: 950;
+}
+.primary,
+.cosmos .primary,
+.gold .primary,
+.pending,
+.primary:hover,
+.reveal .primary,
+button.primary:hover {
+  background: #b1252e;
+  color: #fff9ef;
+  box-shadow: none;
+}
+.cosmos,
+.reveal {
+  background: #ffe5ba;
+}
+.reveal {
+  background: #ffdaaa;
+}
+.reveal strong {
+  color: #9e262b;
+}
+.matches button,
+.planInfo {
+  background: #ffefd7;
+  color: #552926;
+  border-color: #aa7955;
+}
+.matches button[aria-pressed="true"] {
+  background: #45272a;
+  color: #fff2cf;
+}
+.duo button:disabled {
+  background: #e8d8c6;
+  color: #836b5b;
+}
+.choices button[aria-pressed="true"],
+.savedDeal,
+.token,
+.practice,
+dialog .practice {
+  background: #ffedc8;
+  color: #6b3521;
+  border-color: #ab382e;
+}
+.choiceMark {
+  border-color: #b08971;
+}
+.choices [aria-pressed="true"] .choiceMark {
+  background: #b1252e;
+  color: white;
+}
+#submitPicks {
+  box-shadow: 0 0 0 5px #f8eedc;
+}
+input,
+select {
+  background: white;
+  color: #352022;
+  border-color: #ddcbbd;
+}
+.open,
+.visit small.open {
+  color: #246644;
+}
+.cafeMark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #ffb6a4;
+  color: #402022;
+  border: 1.6px solid currentColor;
+  transform: rotate(-5deg);
+}
+.cafeMark svg.lucide {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2;
+}
+.cafeMark.m1 {
+  background: #bfdcbc;
+  transform: rotate(5deg);
+}
+.cafeMark.m2 {
+  background: #ffda87;
+}
+.cafeMark.m3 {
+  background: #b9daef;
+  transform: rotate(4deg);
+}
+dialog .cafeMark {
+  float: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .twin {
+    animation: toastLeft 1.05s both;
+  }
+  .reveal .t1 {
+    animation-name: toastRight;
+  }
+  .reveal .nova {
+    animation: love 0.95s both;
+    transform-origin: 0 42px;
+  }
+  .mission:has([role="status"]) .pour,
+  .receipt .pour {
+    transform-origin: 155px 175px;
+    animation: bounceCup 0.8s both;
+  }
+  @keyframes toastLeft {
+    0% {
+      transform: translate(-68px, 32px) rotate(-17deg);
+    }
+    48% {
+      transform: translate(5px, -6px) rotate(4deg);
+    }
+    70% {
+      transform: translate(-16px, 5px) rotate(-9deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes toastRight {
+    0% {
+      transform: translate(68px, 32px) rotate(17deg);
+    }
+    48% {
+      transform: translate(-5px, -6px) rotate(-4deg);
+    }
+    70% {
+      transform: translate(16px, 5px) rotate(9deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes love {
+    0%,
+    40% {
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes bounceCup {
+    0% {
+      transform: scale(0.75);
+    }
+    50% {
+      transform: translateY(-13px) rotate(7deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+}
+.mission .row h2 {
+  color: #422124;
+}
+.pin.target b {
+  color: #fff3cb;
+  border-color: #ffc15a;
+}
+.brand:hover,
+nav button:hover {
+  background: #ffffff19;
+}
+.pulse {
+  display: none;
+}
+.duo .choices button:hover,
+.duo .choices button:focus-visible {
+  border-color: #b1252e;
+}
+.newWeek span:after {
+  background: #ffcb6e;
+  box-shadow: none;
+}

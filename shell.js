@@ -66,7 +66,7 @@ function bindDrawer() {
   };
 }
 function navBar() {
-  return ["نقشه", "هم‌مدار", "ثبت کد", "جوایز", "حساب"]
+  return ["نقشه", "هم‌سلیقه", "ثبت کد", "جوایز", "حساب"]
     .map((t, j) => {
       const n = [0, 5, -1, 2, 4][j];
       return `<button class="${j===1&&duo.freshWeek()?"newWeek ":""}${j === 2 ? "scan" : page === n ? "active" : ""}" onclick="${j === 2 ? "checkin()" : j===1 ? "duo.home()" : "go(" + n + ")"}"><span>${icon(["map", "users", "scan-line", "gift", "user-round"][j])}</span>${t}</button>`;
@@ -82,13 +82,13 @@ function setFilter(i) {
 }
 function sheet() {
   return `<section class="drawer" data-state="${sheetState}"><button class="handle"><span></span></button>
- <div class="pass"><button onclick="go(1)">${orbitArt()}<span class="summary"><small>مدار قهوه · ${num(orbitCount())} از ۳</small>${orbitTitle()}${segments()}</span>${icon("chevron-left")}</button></div>
+ <div class="pass"><button onclick="go(1)">${cupArt()}<span class="summary"><small>قهوه مهمون ما · ${num(visitCount())} از ۳</small>${rewardTitle()}${segments()}</span>${icon("chevron-left")}</button></div>
  <div class="filters">${["همه", "جدید", "ذخیره‌ها", "رفتم",...(s.local?["الان باز"]:[])].map((t, i) => `<button aria-pressed="${filter === i}" class="${filter === i ? "active" : ""}" onclick="setFilter(${i})">${t}</button>`).join("")}</div>
  <div class="results">${shown().map(card).join("") || '<p>برای این فیلتر کافه‌ای پیدا نشد.</p><button onclick="setFilter(0)">همه کافه‌ها</button>'}<p class="muted">${s.local ? "ساعت‌ها طبق منابع عمومی‌اند. همکاری کافه‌ها تأیید نشده و جایزه‌ها نمایشی‌اند." : "تخفیف اولین ثبت خرید در فنجون · تا پایان ظرفیت"}</p></div></section>`;
 }
 function discover() {
   return `<div class="atlas"><div id="map" dir="ltr"></div>
-${shown().length ? '<button class="radar" onclick="radar()">' + icon("radar") + " کجا بریم؟</button>" : ""}<div class="floating"><button class="location" onclick="map.fitCafes();switchSheet('half')">${icon("map-pin")} مراغه <small>فنجون${s.local ? " · تمرینی" : ""}</small></button><button aria-label="جستجوی کافه" onclick="searchCafe()">${icon("search")}</button></div>${sheet()}</div>`;
+${shown().length ? '<button class="radar" onclick="radar()">' + icon("shuffle") + " کجا بریم؟</button>" : ""}<div class="floating"><button class="location" onclick="map.fitCafes();switchSheet('half')">${icon("map-pin")} مراغه <small>فنجون${s.local ? " · تمرینی" : ""}</small></button><button aria-label="جستجوی کافه" onclick="searchCafe()">${icon("search")}</button></div>${sheet()}</div>`;
 }
 function searchCafe() {
   popup(

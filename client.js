@@ -84,7 +84,7 @@ function wallet() {
   if (!s.logged) return account();
   if (s.admin) return business();
   const active = s.pending.filter((c) => c.expires > Date.now());
-  return `<div class="row"><h1>جوایز من</h1><button onclick="go(1)">${icon("orbit")}مدار من</button></div><section class="panel">مجموع صرفه‌جویی<div class="sale">${cash(s.history.reduce((a, c) => a + c.value, 0))}</div><button onclick="go(2)">تازه‌سازی</button></section>
+  return `<div class="row"><h1>جوایز من</h1><button onclick="go(1)">${icon("coffee")}پیشرفت من</button></div><section class="panel">مجموع صرفه‌جویی<div class="sale">${cash(s.history.reduce((a, c) => a + c.value, 0))}</div><button onclick="go(2)">تازه‌سازی</button></section>
  ${active.map((c) => `<button class="pending" onclick="claim(${c.shop},'${c.kind}')">نمایش کد فعال · ${cafes[c.shop]}</button>`).join("")}
  <section class="panel"><h2>${s.local?"قهوه رایگان نمایشی":"قهوه مهمان "+cafes[0]}</h2><p>یک قهوه ۱۲۰ هزار تومانی بعد از خرید از ۳ کافه متفاوت، در سفارش جداگانه · یک بار برای هر مشتری</p>${s.free ? "تحویل شد" : pending(0, "gift") ? "کد فعال است" : !s.left ? "ظرفیت تکمیل شده" : ready() ? '<button class="primary" onclick="claim(0,&quot;gift&quot;)">دریافت کد جایزه</button>' : num(3 - s.visits.length) + " کافه باقی مانده"}</section>
  <section class="panel"><h2>تاریخچه</h2>${s.history.map((c) => `<p>${cafes[c.shop]} · ${cash(c.value)} · ${new Date(c.done).toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}</p>`).join("") || "هنوز جایزه‌ای دریافت نکرده‌ای."}</section>`;
@@ -92,7 +92,7 @@ function wallet() {
 function challenge() {
   return (
     hero() +
-    `<button class="secondary" onclick="duo.home()">${icon("users")}کافه بعدی رو با رفیقم پیدا کنم</button><section class="panel"><h2>جایزه این مدار</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی ${s.local?"در نسخه نمایشی":"به میزبانی "+cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("sparkles")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
+    `<button class="secondary" onclick="duo.home()">${icon("users")}کافه بعدی رو با رفیقم پیدا کنم</button><section class="panel"><h2>شرایط جایزه</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی ${s.local?"در نسخه نمایشی":"به میزبانی "+cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("coffee")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
   );
 }
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,72 +131,8 @@ function closePick() {
   $(".target")?.classList.remove("target");
   switchSheet("half");
 }
-function burst(svg, n) {
-  if (calm() || !svg || !n) return;
-  const [x, y] = [
-    [305, 108],
-    [168, 164],
-    [46, 166],
-  ][n - 1];
-  const ns = "http://www.w3.org/2000/svg";
-  function shape(type, attrs) {
-    const el = document.createElementNS(ns, type);
-    for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val);
-    svg.append(el);
-    return el;
-  }
-  const path = shape("path", {
-    d: `M${x < 180 ? 357 : 3} 8 Q180 -16 ${x} ${y}`,
-    fill: "none",
-    stroke: n === 3 ? "#ffeead" : "#8bfff6",
-    "stroke-width": 3,
-    "stroke-linecap": "round",
-    pathLength: 100,
-    "stroke-dasharray": "17 105",
-  });
-  path.animate([{ strokeDashoffset: 17 }, { strokeDashoffset: -101 }], {
-    duration: 640,
-    easing: "ease-in",
-  }).onfinish = () => path.remove();
-  const node = svg.querySelectorAll(".node")[n - 1];
-  node.animate(
-    [
-      { opacity: 0.12 },
-      { opacity: 0.12, offset: 0.46 },
-      { opacity: 1, filter: "drop-shadow(0 0 11px #fff)" },
-      { opacity: 1 },
-    ],
-    { duration: 1240 },
-  );
-  const count = n === 3 ? 64 : 24;
-  for (let j = 0; j < count; j++) {
-    const angle = j * 2.4,
-      r = ((j % 6) + 3) * (n === 3 ? 16 : 8);
-    const star = shape("circle", {
-      cx: x,
-      cy: y,
-      r: 1 + (j % 3) * 0.45,
-      fill: ["#fff", "#7affef", n === 3 ? "#ffcb63" : "#b28bff"][j % 3],
-      opacity: 0,
-    });
-    star.animate(
-      [
-        { opacity: 1, transform: "translate(0,0)" },
-        {
-          opacity: 0,
-          transform: `translate(${r * Math.cos(angle)}px,${r * Math.sin(angle) + 12}px)`,
-        },
-      ],
-      {
-        delay: 570,
-        duration: 640 + (j % 8) * 76,
-        easing: "cubic-bezier(.12,.7,.25,1)",
-      },
-    ).onfinish = () => star.remove();
-  }
-}
 function celebrate(shop) {
-  const n = orbitCount(),
+  const n = visitCount(),
     final = n === 3;
   const mission = $(".mission");
   if (!mission) return;
@@ -212,12 +148,12 @@ function celebrate(shop) {
     " · " +
     (final
       ? soldOut()
-        ? "مدارت کامل شد. ظرفیت جایزه تموم شده."
-        : s.local?"مدارت کامل شد! جایزه نمایشی رو امتحان کن.":"مدارت کامل شد! جایزه رو از " + cafes[0] + " بگیر."
+        ? "سه کافه رو رفتی. ظرفیت جایزه تموم شده."
+        : s.local?"سه کافه رو رفتی! جایزه نمایشی رو امتحان کن.":"سه کافه رو رفتی! جایزه رو از " + cafes[0] + " بگیر."
       : n === 1
-        ? "اولین ستاره‌ات روشن شد!"
-        : "ستاره دوم روشن شد!");
-  burst(mission.querySelector("svg.orbitArt"), n);
+        ? "اولین خریدت ثبت شد!"
+        : "فقط یه کافه دیگه مونده!");
+
 }
 function confirmed(before) {
   const added = s.history.find(
@@ -240,9 +176,9 @@ function confirmed(before) {
     const title = added.kind === "gift" ? "نوش جان!" : "تخفیفت ثبت شد!";
     $("main").insertAdjacentHTML(
       "afterbegin",
-      `<section class="mission gold receipt" role="status">${orbitArt()}<h1>${title}</h1><p>کافه ${cafes[added.shop]} · ${cash(added.value)} صرفه‌جویی</p></section>`,
+      `<section class="mission gold receipt" role="status">${cupArt()}<h1>${title}</h1><p>کافه ${cafes[added.shop]} · ${cash(added.value)} صرفه‌جویی</p></section>`,
     );
-    burst($(".receipt .orbitArt"), 3);
+
   }
 }
 
@@ -356,7 +292,7 @@ const directory=[
 ;
 // Browser-only simulation. The service never loads this module.
 function account(){
- return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای روشن کردن ستاره‌ها، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، خریدها از نو شروع می‌شن. سابقه هم‌مدار جداست.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
+ return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای گرفتن قهوه رایگان، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، خریدها از نو شروع می‌شن. سابقه هم‌سلیقه جداست.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
 }
 function like(i){
  s.likes=s.likes.includes(i)?s.likes.filter(x=>x!==i):[...s.likes,i]
