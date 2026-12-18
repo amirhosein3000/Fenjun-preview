@@ -1,0 +1,671 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>فنجون | کافه‌گردی در مراغه</title
+  ><link rel="stylesheet" href="leaflet.css" /><link
+    rel="stylesheet"
+    href="style.css"
+  /><link rel="stylesheet" href="atlas.css" /><link
+    rel="stylesheet"
+    href="shell.css"
+  />
+  <link rel="manifest" href="manifest.webmanifest" /><meta
+    name="theme-color"
+    content="#090a18"
+  /><link rel="icon" href="icon.svg" /><style>
+    dialog img {
+      max-width: 100%;
+      display: block;
+      margin: auto;
+    }
+    .token {
+      font: 700 26px monospace;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 15px;
+      background: #ffeac4;
+      border-radius: 14px;
+      direction: ltr;
+      margin: 12px auto;
+    }
+    .panel button {
+      margin: 5px 0;
+    }
+    .practice {
+      background: #ffdf9a;
+      padding: 10px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    .brand {
+      font-size: 20px !important;
+    }
+    .pending {
+      width: 100%;
+      background: #ffdc95;
+      margin-top: 8px;
+    }
+    main:not(:has(.atlas)) {
+      max-width: 750px !important;
+    }
+    .sale {
+      font-size: 24px;
+      color: #186a56;
+    }
+    .hint {
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    .actions button {
+      min-height: 44px;
+    }
+    body {
+      color-scheme: dark;
+      --paper: #0e1020;
+      --ice: #81fae5;
+      --violet: #baabff;
+      --edge: #2b2e49;
+      background: #090a16;
+      color: #f5f4ff;
+    }
+    body,
+    button,
+    input,
+    select {
+      font-family: v, sans-serif;
+    }
+    header,
+    nav,
+    .atlas {
+      background: #090b19;
+    }
+    header {
+      border-left: 1px solid var(--edge);
+    }
+    nav {
+      box-shadow: none;
+      border-color: var(--edge);
+    }
+    nav button,
+    nav .scan {
+      color: #999ebb;
+    }
+    nav .active,
+    .brand svg,
+    .floating svg,
+    .recenter svg,
+    .directions,
+    .sale,
+    .summary small,
+    .pass button > svg {
+      color: var(--ice);
+    }
+    nav .active span {
+      background: #173439;
+    }
+    nav .scan span {
+      color: #10102b;
+      background: linear-gradient(135deg, #9ffdec, #8cb6ff 65%, #c9b0ff);
+      border-color: #14142a;
+      box-shadow: 0 0 24px #6feeff49;
+    }
+    button:hover,
+    .card:hover,
+    .card.focus,
+    .filters button:hover {
+      background: #1b1e36;
+    }
+    .drawer,
+    dialog,
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      color: inherit;
+    }
+    .handle span {
+      background: #464969;
+    }
+    .filters button,
+    .recenter,
+    .floating button,
+    .leaflet-control-zoom a {
+      background: #14162af5;
+      color: #d1d2ec;
+      border: 1px solid #333553;
+    }
+    .filters button {
+      padding-block: 5px;
+    }
+    .filters .active {
+      background: #b3a5ff;
+      color: #090e22;
+      border-color: #c3b4ff;
+    }
+    .card {
+      background: none;
+      border-color: #25273e;
+    }
+    .card .visit small,
+    .muted,
+    small,
+    .hint,
+    .floating small,
+    .place {
+      color: #a7adce;
+    }
+    .card button:not(.visit) {
+      color: #9ba0c0;
+    }
+    #map {
+      background-color: #0a0c1e;
+      background-image:
+        linear-gradient(#8e7aff0b 1px, transparent 1px),
+        linear-gradient(90deg, #8e7aff0b 1px, transparent 1px);
+      background-size: 39px 39px;
+    }
+    .pin span,
+    .pin:before {
+      color: #e6dcff;
+      background: #382675;
+      border-color: #baa0ff;
+      box-shadow:
+        0 0 0 5px #a77cff22,
+        0 0 18px #9568ff88;
+    }
+    .pin.collected span,
+    .pin.collected:before {
+      background: #0b4447;
+      border-color: var(--ice);
+      color: var(--ice);
+      box-shadow:
+        0 0 0 5px #60ffe020,
+        0 0 16px #47eac069;
+    }
+    .pin b {
+      background: #0b0c1edb;
+      color: #f4f3ff;
+    }
+    .pass button,
+    .mission {
+      background:
+        radial-gradient(ellipse at 86% 20%, #3b2864, transparent 68%),
+        linear-gradient(125deg, #151b38, #191531);
+      border: 1px solid #51427e;
+      overflow: hidden;
+    }
+    .pass button {
+      padding: 10px 12px;
+      gap: 8px;
+      position: relative;
+      min-height: 77px;
+    }
+    .pass .orbitArt {
+      width: 125px;
+      flex-shrink: 0;
+      margin: -8px -15px -8px -6px;
+    }
+    .pass .summary {
+      flex: 1;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .pass small {
+      font-size: 12px;
+      margin: 0;
+    }
+    .segments {
+      display: flex;
+      width: 100%;
+      gap: 5px;
+      margin: 7px 0 0;
+      transform: skewX(-19deg);
+    }
+    .segments i {
+      flex: 1;
+      height: 4px;
+      border-radius: 1px;
+      background: #ffffff30;
+    }
+    .segments .lit {
+      background: var(--ice);
+      box-shadow: 0 0 11px #60ffe066;
+    }
+    .node {
+      color: #9e90da;
+    }
+    .node.on {
+      color: #82ffef;
+      filter: drop-shadow(0 0 6px #65ffdb);
+    }
+    .levitate {
+      animation: drift 5s ease-in-out infinite;
+    }
+    @keyframes drift {
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .levitate {
+        animation: none;
+      }
+    }
+    .mission {
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+    }
+    .mission .row h2 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 20px;
+    }
+    .mission b,
+    .mission h2 svg {
+      color: var(--ice);
+      font-size: 14px;
+    }
+    .mission h1 {
+      font-size: clamp(23px, 5vw, 36px);
+      letter-spacing: normal;
+      margin-top: 18px;
+    }
+    .mission p,
+    .panel p,
+    dialog p {
+      line-height: 1.85;
+      color: #c5c6e2;
+    }
+    .mission p {
+      margin: 8px auto 16px;
+      font-size: 15px;
+      max-width: 380px;
+    }
+    .mission .orbitArt {
+      max-width: 430px;
+      margin: auto;
+    }
+    .mission .segments {
+      max-width: 230px;
+      margin: auto;
+    }
+    .planet {
+      display: grid;
+      place-items: center;
+      position: relative;
+      width: 49px;
+      flex-shrink: 0;
+      height: 52px;
+      --a: #b383ff;
+      --b: #4c29af;
+      --ring: -32deg;
+    }
+    .planet i {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 27% 20%,
+        #fff,
+        var(--a) 18%,
+        var(--b) 51%,
+        #130f28 78%
+      );
+      box-shadow:
+        0 0 18px color-mix(in srgb, var(--a) 26%, transparent),
+        inset -1px -1px 3px var(--a);
+    }
+    .planet:after {
+      content: "";
+      position: absolute;
+      width: 47px;
+      height: 13px;
+      border: 1.7px solid var(--a);
+      border-top-color: transparent;
+      transform: rotate(var(--ring));
+      border-radius: 50%;
+    }
+    .planet.p1 {
+      --a: #75ede3;
+      --b: #067491;
+      --ring: 26deg;
+    }
+    .planet.p2 {
+      --a: #ffad99;
+      --b: #aa417b;
+      --ring: 5deg;
+    }
+    .planet.p3 {
+      --a: #8bbfff;
+      --b: #4f48c6;
+      --ring: -55deg;
+    }
+    dialog .planet {
+      float: left;
+    }
+    input,
+    select {
+      color: white;
+      background: #090c19;
+      border-color: #393c5a;
+    }
+    input:focus,
+    button:focus-visible {
+      outline: 2px solid var(--ice);
+    }
+    .primary,
+    .pending,
+    .primary:hover {
+      color: #0e1430;
+      background: var(--ice);
+      font-weight: 850;
+    }
+    button.primary:hover {
+      background: #bafef3;
+    }
+    .token {
+      background: #1c233d;
+      color: var(--ice);
+    }
+    .practice,
+    dialog .practice {
+      background: #262040;
+      color: #d8c8ff;
+      font-size: 13px;
+    }
+    .actions button + button,
+    #matches button + button {
+      border-color: var(--edge);
+    }
+    @media (max-width: 760px) {
+      .pass button {
+        padding: 7px 10px;
+      }
+      .drawer {
+        border-color: #393659;
+        gap: 10px;
+      }
+      .pass .orbitArt {
+        width: 110px;
+      }
+      .pass .summary {
+        font-size: 14px;
+      }
+      .mission {
+        padding: 17px;
+      }
+      .filters button {
+        padding-inline: 6px;
+      }
+      nav {
+        background: #0a0c1a;
+      }
+    }
+    @media (max-width: 366px) {
+      .pass .orbitArt {
+        width: 85px;
+      }
+      .pass .summary {
+        font-size: 13px;
+      }
+    }
+
+    .radar {
+      position: absolute;
+      z-index: 2;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(115deg, #c8b7ff, #8bf9ee);
+      color: #110f29;
+      border-radius: 28px;
+      box-shadow: 0 4px 24px #957cff40;
+      min-height: 42px;
+    }
+    .radar:hover {
+      background: #a2ffeb;
+    }
+    .atlas:has(.pick) .radar svg {
+      animation: sweep 0.75s ease-out;
+    }
+    .pick {
+      position: absolute;
+      bottom: 34px;
+      z-index: 2;
+      left: calc((100% - var(--side)) / 2);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      width: min(330px, 90%);
+      background: #13152ef7;
+      border: 1px solid #9682ef;
+      border-radius: 22px;
+      box-shadow: 0 12px 40px #03031aaa;
+      animation: reveal 0.85s both;
+    }
+    .chosen {
+      display: flex;
+      flex: 1;
+      text-align: right;
+      font-size: 17px;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+    .chosen small {
+      display: block;
+      font-size: 13px;
+      color: var(--ice);
+    }
+    .chosen > svg {
+      margin-right: auto;
+    }
+    .pulse {
+      position: absolute;
+      pointer-events: none;
+      left: calc((100% - var(--side)) / 2);
+      top: 45%;
+      width: 90vmin;
+      aspect-ratio: 1;
+      border: 1px solid #89ffea;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, #78fae521 0 1px, transparent 2px 12%),
+        conic-gradient(transparent 65%, #89ffea52, #89ffea);
+      opacity: 0;
+      animation: scanCity 1s ease-out;
+    }
+    .pin.target span {
+      background: #9affe7;
+      color: #110f28;
+      box-shadow:
+        0 0 0 8px #80ffe742,
+        0 0 30px #66fcf7;
+    }
+    .pin.target b {
+      color: #8effef;
+      border: 1px solid #66ffe7;
+    }
+    .gold {
+      background:
+        radial-gradient(ellipse at 50% 30%, #50356a, transparent 57%),
+        linear-gradient(145deg, #2c1e39, #151125);
+      border-color: #edba6d;
+      box-shadow: inset 0 0 40px #ffbd3e0c;
+    }
+    .gold h1,
+    .gold .row b,
+    .gold .node.on,
+    .gold h2 svg {
+      color: #ffdc91;
+    }
+    .gold .node.on {
+      filter: drop-shadow(0 0 7px #ffab4c);
+    }
+    .gold .lit,
+    .gold .primary {
+      background: #ffda8d;
+      box-shadow: 0 0 18px #ffa72b44;
+    }
+    .gold .levitate {
+      filter: hue-rotate(148deg) saturate(1.3) drop-shadow(0 0 16px #a37eff55);
+    }
+    .gold:has([role="status"]) .levitate {
+      animation: unlock 1.65s both;
+    }
+    .savedDeal {
+      margin: 12px 0 0;
+      width: 100%;
+      padding: 14px;
+      color: #91ffe9;
+      border: 1px solid #345463;
+      background: #132632;
+    }
+    .savedDeal svg:last-child {
+      margin-inline-start: auto;
+    }
+    .receipt {
+      margin-bottom: 22px;
+    }
+    .receipt .orbitArt {
+      max-width: 290px;
+    }
+    @keyframes sweep {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes scanCity {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.12);
+      }
+      35% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.45) rotate(350deg);
+      }
+    }
+    @keyframes reveal {
+      0%,
+      55% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    @keyframes unlock {
+      0%,
+      30% {
+        filter: none;
+        transform: translateY(5px);
+      }
+      52% {
+        filter: hue-rotate(148deg) brightness(1.4) drop-shadow(0 0 15px #ffd486);
+        transform: translateY(-13px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+    @media (min-width: 761px) {
+      .radar {
+        left: calc((100% - var(--side)) / 2);
+      }
+    }
+    @media (max-width: 1060px) and (min-width: 761px) {
+      .radar {
+        top: 105px;
+        left: 85px;
+      }
+    }
+    @media (max-width: 760px) {
+      .radar {
+        top: auto;
+        bottom: calc(39dvh + 22px);
+        font-size: 14px;
+        min-height: 37px;
+      }
+      .atlas:has([data-state="low"]) .radar {
+        bottom: 128px;
+      }
+      .atlas:has(.pick) .radar {
+        bottom: 207px;
+      }
+      .pick {
+        left: 50%;
+        bottom: 132px;
+      }
+      .pulse {
+        left: 50%;
+        top: 33%;
+      }
+      .drawer {
+        z-index: 3;
+      }
+    }
+    @media (max-height: 700px) and (max-width: 760px) {
+      .radar {
+        bottom: 250px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .radar svg,
+      .pick,
+      .pulse,
+      .gold:has([role="status"]) .levitate {
+        animation: none !important;
+      }
+    }
+
+    .savedDeal.sale {
+      font-size: 16px;
+    }
+    .atlas {
+      position: relative;
+    }
+    .floating {
+      right: auto;
+      inset-inline-start: calc(var(--side) + 22px);
+    }
+    @media (max-width: 760px) {
+      .floating {
+        inset-inline-start: 14px;
+      }
+    }
+    @media (max-height: 700px) and (max-width: 760px) {
+      .radar,
+      .atlas:has(.pick) .radar {
+        top: 68px;
+        left: 63px;
+        bottom: auto;
+      }
+    }
+  .radar:active {transform:translateX(-50%) scale(.97)} .radar {transition:background .15s,box-shadow .15s}</style>
+  <header>
+    <div class="wrap">
+      <button class="brand" onclick="go(0)">
+        <i data-lucide="orbit"></i>فنجون
+      </button>
+      <nav></nav>
+    </div>
+  </header>
+  <main class="wrap">فنجون · در حال دریافت نقشه…</main>
+  <dialog></dialog>
+  <script src="icons.js"></script>
+  <script src="art.js"></script>
+  <script src="leaflet.js"></script>
+  <script src="streets.js"></script>
+  <script src="atlas.js"></script>
+  <script src="shell.js"></script>
+  <script src="client.js"></script>
+</html>
+
