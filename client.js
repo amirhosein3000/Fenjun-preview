@@ -55,7 +55,7 @@ const digits = (x) =>
 const cash = (x) => money(x * 1000);
 const practice = () =>
   s.local
-    ? '<p class="practice">نسخه تمرینی · پیامک و پرداخت واقعی ندارد.</p>'
+    ? '<p class="practice">نسخه نمایشی · تخفیف و جایزه واقعی نیست و همکاری کافه‌ها تأیید نشده است.</p>'
     : "";
 const pending = (shop, kind) =>
   s.pending.find(
@@ -68,7 +68,7 @@ function deal(i) {
     : pending(i, "deal")
       ? "کد تخفیف فعال"
       : o.left && o.discount
-        ? cash(o.discount) + " تخفیف اولین ثبت"
+        ? cash(o.discount) + (s.local?" تخفیف نمایشی":" تخفیف اولین ثبت")
         : "ثبت خرید بدون تخفیف";
 }
 function details(i) {
@@ -77,7 +77,7 @@ function details(i) {
   popup(
     "کافه " + cafes[i],
     shop(i) +
-      `<small>مراغه، ${areas[i]}</small>${directions(i)}${practice()}<h3>${deal(i)}</h3>${can ? `<p>حداقل خرید ۱۲۰ هزار تومان. پیش از پرداخت کد را به صندوق‌دار نشان بده. با تأیید تخفیف، خریدت هم ثبت می‌شه.</p><button class="primary" onclick="claim(${i},'deal')">کد تخفیف</button>` : ""}${visited(i) ? "" : `<button onclick="checkin(${i})">ثبت خرید بدون تخفیف</button>`}`,
+      `<small>مراغه، ${areas[i]}</small>${directions(i)}${listing(i)}${practice()}<h3>${deal(i)}</h3>${can ? `<p>حداقل خرید ۱۲۰ هزار تومان. پیش از پرداخت کد را به صندوق‌دار نشان بده. با تأیید تخفیف، خریدت هم ثبت می‌شه.</p><button class="primary" onclick="claim(${i},'deal')">کد تخفیف</button>` : ""}${visited(i) ? "" : `<button onclick="checkin(${i})">ثبت خرید بدون تخفیف</button>`}`,
   );
 }
 function wallet() {
@@ -86,13 +86,13 @@ function wallet() {
   const active = s.pending.filter((c) => c.expires > Date.now());
   return `<h1>جوایز من</h1><section class="panel">مجموع صرفه‌جویی<div class="sale">${cash(s.history.reduce((a, c) => a + c.value, 0))}</div><button onclick="go(2)">تازه‌سازی</button></section>
  ${active.map((c) => `<button class="pending" onclick="claim(${c.shop},'${c.kind}')">نمایش کد فعال · ${cafes[c.shop]}</button>`).join("")}
- <section class="panel"><h2>قهوه مهمان ${cafes[0]}</h2><p>یک قهوه ۱۲۰ هزار تومانی بعد از خرید از ۳ کافه متفاوت، در سفارش جداگانه · یک بار برای هر مشتری</p>${s.free ? "تحویل شد" : pending(0, "gift") ? "کد فعال است" : !s.left ? "ظرفیت تکمیل شده" : ready() ? '<button class="primary" onclick="claim(0,&quot;gift&quot;)">دریافت کد جایزه</button>' : num(3 - s.visits.length) + " کافه باقی مانده"}</section>
+ <section class="panel"><h2>${s.local?"قهوه رایگان نمایشی":"قهوه مهمان "+cafes[0]}</h2><p>یک قهوه ۱۲۰ هزار تومانی بعد از خرید از ۳ کافه متفاوت، در سفارش جداگانه · یک بار برای هر مشتری</p>${s.free ? "تحویل شد" : pending(0, "gift") ? "کد فعال است" : !s.left ? "ظرفیت تکمیل شده" : ready() ? '<button class="primary" onclick="claim(0,&quot;gift&quot;)">دریافت کد جایزه</button>' : num(3 - s.visits.length) + " کافه باقی مانده"}</section>
  <section class="panel"><h2>تاریخچه</h2>${s.history.map((c) => `<p>${cafes[c.shop]} · ${cash(c.value)} · ${new Date(c.done).toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}</p>`).join("") || "هنوز جایزه‌ای دریافت نکرده‌ای."}</section>`;
 }
 function challenge() {
   return (
     hero() +
-    `<section class="panel"><h2>جایزه این مدار</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی به میزبانی ${cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("sparkles")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
+    `<section class="panel"><h2>جایزه این مدار</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی ${s.local?"در نسخه نمایشی":"به میزبانی "+cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("sparkles")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
   );
 }
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -100,7 +100,7 @@ let lastPick = -1;
 function radar() {
   const options = shown(),
     fresh = options.filter((i) => !visited(i));
-  const pool = fresh.length ? fresh : options;
+  const eligible = fresh.length ? fresh : options;const open=eligible.filter(i=>schedule(i).open);const pool=open.length?open:eligible;
   if (!pool.length) return;
   const candidates =
     pool.length === 1 ? pool : pool.filter((i) => i !== lastPick);
@@ -119,7 +119,7 @@ function radar() {
   field.insertAdjacentHTML(
     "beforeend",
     `<div class="pulse" aria-hidden="true"></div><div class="pick" role="region" aria-label="پیشنهاد فنجون">
- <button class="chosen" onclick="details(${i})">${shop(i)}<span aria-live="polite">کافه ${cafes[i]}<small>${deal(i)}</small></span>${icon("chevron-left")}</button>
+ <button class="chosen" onclick="details(${i})">${shop(i)}<span aria-live="polite">کافه ${cafes[i]}<small>${s.local?schedule(i).text:deal(i)}</small></span>${icon("chevron-left")}</button>
  <button aria-label="بستن پیشنهاد" onclick="closePick()">${icon("x")}</button>
  </div>`,
   );
@@ -213,7 +213,7 @@ function celebrate(shop) {
     (final
       ? soldOut()
         ? "مدارت کامل شد. ظرفیت جایزه تموم شده."
-        : "مدارت کامل شد! جایزه رو از " + cafes[0] + " بگیر."
+        : s.local?"مدارت کامل شد! جایزه نمایشی رو امتحان کن.":"مدارت کامل شد! جایزه رو از " + cafes[0] + " بگیر."
       : n === 1
         ? "اولین ستاره‌ات روشن شد!"
         : "ستاره دوم روشن شد!");
@@ -245,6 +245,115 @@ function confirmed(before) {
     burst($(".receipt .orbitArt"), 3);
   }
 }
+
+const directory=[
+  {
+    "name": "شیخ",
+    "area": "خیابان ساسان (مدرس)",
+    "coords": [
+      37.3854139,
+      46.247651
+    ],
+    "osm": 11964230939,
+    "listing": "https://restaurantguru.com/%DA%A9afh-sh%DB%8Ckh-Maragheh",
+    "hours": "07:35–12:30"
+  },
+  {
+    "name": "باریش",
+    "area": "نزدیک بلوار پاسداران و اقبالی",
+    "coords": [
+      37.3898339,
+      46.2265634
+    ],
+    "osm": 10692737659
+  },
+  {
+    "name": "یونیکا",
+    "area": "میدان ۲۲ بهمن، کنار پارک ملت",
+    "coords": [
+      37.3985899,
+      46.2325662
+    ],
+    "osm": 10120499321
+  },
+  {
+    "name": "نوتلا",
+    "area": "میدان ۲۲ بهمن، کنار پارک ملت",
+    "coords": [
+      37.398418,
+      46.2320638
+    ],
+    "osm": 8047205485
+  },
+  {
+    "name": "باراما",
+    "area": "نزدیک خیابان آب و بهارستان",
+    "coords": [
+      37.3943625,
+      46.230203125
+    ],
+    "plus": "96VJ+P3W",
+    "listing": "https://restaurantguru.com/%DA%A9afh-barama-Maragheh",
+    "hours": "09:00–23:59"
+  },
+  {
+    "name": "سو",
+    "area": "نزدیک خیابان باستانی",
+    "coords": [
+      37.3959625,
+      46.234609375
+    ],
+    "plus": "96WM+9RQ",
+    "listing": "https://restaurantguru.com/Su-cafe-Maragheh",
+    "hours": "08:30–22:00"
+  },
+  {
+    "name": "گیم دارک",
+    "area": "کمربندی، نزدیک انقلاب شمالی",
+    "coords": [
+      37.3909625,
+      46.244609375
+    ],
+    "plus": "96RV+9RQ",
+    "listing": "https://restaurantguru.com/Coffe-Game-Dark-Maragheh",
+    "hours": "10:00–24:00"
+  },
+  {
+    "name": "السا",
+    "area": "خواجه نصیر جنوبی، شمس‌آباد",
+    "coords": [
+      37.3913125,
+      46.237765625
+    ],
+    "plus": "96RQ+G4C",
+    "listing": "https://restaurantguru.com/Coffee-elsa-Maragheh",
+    "hours": "09:00–22:00",
+    "fridayClosed": true
+  },
+  {
+    "name": "بسیط",
+    "area": "دانشسرا، نزدیک خیابان شهید حق‌نظری",
+    "coords": [
+      37.3978875,
+      46.235171875
+    ],
+    "plus": "96XP+533",
+    "listing": "https://restaurantguru.com/Coffee-Basit-Maragheh",
+    "hours": "10:00–22:00"
+  },
+  {
+    "name": "یمن",
+    "area": "نزدیک کوی امداد و خیابان آب",
+    "coords": [
+      37.3915125,
+      46.229234375
+    ],
+    "plus": "96RH+JM5",
+    "listing": "https://restaurantguru.com/%DA%A9af%DB%8C-sha%D9%BE-%DB%8Cmn-Maragheh",
+    "hours": "09:00–23:00"
+  }
+]
+;
 // Browser-only simulation. The service never loads this module.
 function account(){
  return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای روشن کردن ستاره‌ها، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، همه‌چیز از نو شروع می‌شود.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
@@ -275,9 +384,6 @@ function deliver(shop,gift){
  confirmed(before)
 }
 function business(){return account()}
-cafes.push('سهند','ستاره','ماه','رصد')
-coords.push([37.386,46.247],[37.39,46.226],[37.397,46.235],[37.395,46.23])
-areas.push(...cafes.map(()=>'شعبه نمایشی'))
-s={local:true,logged:true,likes:[],visits:[],history:[],pending:[],free:false,left:10,offers:[30,20,25,40].map(discount=>({discount,left:10}))}
+for(const v of directory){cafes.push(v.name);coords.push(v.coords);areas.push(v.area)}
+s={local:true,logged:true,likes:[],visits:[],history:[],pending:[],free:false,left:10,offers:directory.map((v,i)=>({...v,discount:[30,20,25,40][i%4],left:10}))}
 go(0)
-

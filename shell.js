@@ -83,8 +83,8 @@ function setFilter(i) {
 function sheet() {
   return `<section class="drawer" data-state="${sheetState}"><button class="handle"><span></span></button>
  <div class="pass"><button onclick="go(1)">${orbitArt()}<span class="summary"><small>مدار قهوه · ${num(orbitCount())} از ۳</small>${orbitTitle()}${segments()}</span>${icon("chevron-left")}</button></div>
- <div class="filters">${["همه", "جدید", "ذخیره‌ها", "رفتم"].map((t, i) => `<button aria-pressed="${filter === i}" class="${filter === i ? "active" : ""}" onclick="setFilter(${i})">${t}</button>`).join("")}</div>
- <div class="results">${shown().map(card).join("") || '<p>اینجا هنوز کافه‌ای نداری.</p><button onclick="setFilter(0)">همه کافه‌ها</button>'}<p class="muted">${s.local ? "نسخه تمرینی فنجون · پیشنهادها اعتبار واقعی ندارند." : "تخفیف اولین ثبت خرید در فنجون · تا پایان ظرفیت"}</p></div></section>`;
+ <div class="filters">${["همه", "جدید", "ذخیره‌ها", "رفتم",...(s.local?["الان باز"]:[])].map((t, i) => `<button aria-pressed="${filter === i}" class="${filter === i ? "active" : ""}" onclick="setFilter(${i})">${t}</button>`).join("")}</div>
+ <div class="results">${shown().map(card).join("") || '<p>برای این فیلتر کافه‌ای پیدا نشد.</p><button onclick="setFilter(0)">همه کافه‌ها</button>'}<p class="muted">${s.local ? "ساعت‌ها طبق منابع عمومی‌اند. همکاری کافه‌ها تأیید نشده و جایزه‌ها نمایشی‌اند." : "تخفیف اولین ثبت خرید در فنجون · تا پایان ظرفیت"}</p></div></section>`;
 }
 function discover() {
   return `<div class="atlas"><div id="map" dir="ltr"></div>
@@ -98,7 +98,7 @@ function searchCafe() {
   matchesFor("");
 }
 function matchesFor(term) {
-  const norm = (x) => x.replaceAll("ي", "ی").replaceAll("ك", "ک").trim();
+  const norm = (x) => x.replaceAll("ي", "ی").replaceAll("ك", "ک").replace(/[\s\u200c]/g,"");
   $("#matches").innerHTML =
     cafes
       .map((t, i) =>
@@ -109,3 +109,4 @@ function matchesFor(term) {
       .join("") || "کافه‌ای پیدا نشد";
   icons();
 }
+

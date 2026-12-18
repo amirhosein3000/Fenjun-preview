@@ -4,13 +4,13 @@ const cafes = [],
 let map,
   selected = -1;
 function card(i) {
-  return `<article class="card ${selected === i ? "focus" : ""}" id="c${i}"><button class="visit" onclick="details(${i})">${shop(i)}<span>کافه ${cafes[i]} ${visited(i) ? "✓" : ""}<small>${deal(i)}</small></span></button><button aria-label="روی نقشه" onclick="locate(${i})">${icon("map-pin")}</button><button class="${s.likes.includes(i) ? "saved" : ""}" aria-label="علاقه‌مندی ${cafes[i]}" onclick="like(${i})">${icon("heart")}</button></article>`;
+  return `<article class="card ${selected === i ? "focus" : ""}" id="c${i}"><button class="visit" onclick="details(${i})">${shop(i)}<span>کافه ${cafes[i]} ${visited(i) ? "✓" : ""}<small>${summary(i)}</small></span></button><button aria-label="روی نقشه" onclick="locate(${i})">${icon("map-pin")}</button><button class="${s.likes.includes(i) ? "saved" : ""}" aria-label="علاقه‌مندی ${cafes[i]}" onclick="like(${i})">${icon("heart")}</button></article>`;
 }
 function shown() {
   return cafes
     .map((_, i) => i)
     .filter(
-      (i) => [true, !visited(i), s.likes.includes(i), visited(i)][filter],
+      (i) => [true, !visited(i), s.likes.includes(i), visited(i),schedule(i).open][filter],
     );
 }
 function locate(i) {
@@ -26,7 +26,7 @@ function locate(i) {
 function drawMap() {
   map = L.map("map", {
     attributionControl: false,
-    scrollWheelZoom: true,
+    scrollWheelZoom: true, doubleClickZoom:false,
     zoomControl: false,
     zoomSnap: 0.25,
     minZoom: 12,
@@ -91,7 +91,7 @@ function drawMap() {
     return b;
   };
   home.addTo(map);
-  shown().forEach((i) => {
+  const items=[];shown().forEach((i) => {
     const pin = L.divIcon({
       className: "pin tone" + (i % 4) + (visited(i) ? " collected" : ""),
       html:
@@ -103,21 +103,13 @@ function drawMap() {
       iconSize: [36, 36],
       iconAnchor: [18, 18],
     });
-    const marker = L.marker(coords[i], { icon: pin, title: cafes[i] })
+    const marker = L.marker(coords[i], { icon: pin, autoPanOnFocus:false, title: cafes[i] })
       .addTo(map)
       .on("click", () => details(i));
-    function offset() {
-      let el = marker.getElement();
-      el.style.setProperty(
-        "--shift",
-        map.getZoom() < 17.5
-          ? (i === 2 ? 38 : i === 3 ? -38 : 0) + "px"
-          : "0px",
-      );
-    }
-    offset();
-    map.on("zoomend", offset);
+    items.push([i,marker])
   });
+  layoutPins(items)
+  map.on("zoomend moveend",()=>layoutPins(items))
   map.observer = new ResizeObserver(() => {
     if (map && map.getContainer() === $("#map")) {
       let before = map.getSize();
@@ -130,3 +122,50 @@ function drawMap() {
 function directions(i) {
   return `<a class="directions" href="https://www.google.com/maps/dir/?api=1&destination=${coords[i].join(",")}" target="_blank" rel="noopener">${icon("navigation")} مسیریابی</a>`;
 }
+
+function schedule(i,now=new Date()){
+ const v=s.offers[i]
+ if(!v.hours)return {text:"ساعت کاری نامشخص",open:false}
+ const time=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tehran",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now)
+ const [from,to]=v.hours.split("–"),current=time.slice(-5)
+ const off=v.fridayClosed&&time.startsWith("Fri")
+ const open=!off&&current>=from&&current<to
+ const fa=x=>x.replace(/[0-9]/g,c=>"۰۱۲۳۴۵۶۷۸۹"[c])
+ return {open,text:off?"جمعه تعطیل":open?"تا "+fa(to)+" باز":"طبق برنامه بسته",hours:fa(from)+" تا "+fa(to)+(v.fridayClosed?" · به‌جز جمعه":"")}
+}
+function summary(i){
+ if(!s.local)return deal(i)
+ const h=schedule(i)
+ return areas[i]+'<small class="'+(h.open?'open':'')+'">'+h.text+'</small>'
+}
+function listing(i){
+ if(!s.local)return ""
+ const o=s.offers[i],h=schedule(i)
+ const source=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+' ↗</a>'
+ return '<section class="listing"><b class="'+(h.open?'open':'')+'">'+h.text+'</b> '+(h.hours?'<div>'+h.hours+'</div>':'')+(o.plus?'<div dir="ltr">8H98'+o.plus+'</div>':'')+'<div class="refs">'+(o.osm?source("https://www.openstreetmap.org/node/"+o.osm,"OpenStreetMap"):"")+(o.listing?source(o.listing,"Restaurant Guru"):"")+'</div><small>طبق اطلاعات عمومی، به وقت تهران. قبل از رفتن ساعت و نشانی را بررسی کن.</small></section>'
+}
+function layoutPins(items){
+ const taken=[],width=map.getSize().x
+ const compactPins=map.getZoom()<15.5&&items.length>5
+ const w=compactPins?46:72,h=compactPins?47:66
+ for(const [i,marker] of items){
+ const el=marker.getElement(),point=map.latLngToContainerPoint(coords[i])
+ el.classList.toggle("dense",compactPins)
+ let dx=0,dy=0
+ for(let k=0;k<200;k++){
+ const angle=k*2.4,r=k?32+Math.sqrt(k)*9:0
+ dx=Math.round(Math.cos(angle)*r);dy=Math.round(Math.sin(angle)*r)
+ const x=point.x+dx,y=point.y+dy
+ if(point.x>=0&&point.x<=width&&(x<32||x>width-32))continue
+ if(compact() && y<93)continue; if(taken.some(([a,b])=>Math.abs(a-x)<w&&Math.abs(b-y)<h))continue
+ break
+ }
+ taken.push([point.x+dx,point.y+dy])
+ el.style.setProperty("--shift",dx+"px")
+ el.style.setProperty("--lift",dy+"px")
+ el.style.setProperty("--length",Math.hypot(dx,dy)+"px")
+ el.style.setProperty("--angle",Math.atan2(dy,dx)+"rad")
+ }
+}
+
+

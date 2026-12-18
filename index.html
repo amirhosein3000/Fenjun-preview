@@ -649,7 +649,20 @@
         bottom: auto;
       }
     }
-  .radar:active {transform:translateX(-50%) scale(.97)} .radar {transition:background .15s,box-shadow .15s}</style>
+  .radar:active {transform:translateX(-50%) scale(.97)} .radar {transition:background .15s,box-shadow .15s}
+ .listing{padding:12px 0;line-height:1.9;border-top:1px solid #333750;margin-top:12px}
+ .refs{display:flex;gap:14px;font-size:13px}.refs a,.open,.visit small.open{color:#7dfade}
+ .visit small small{font-size:12px;font-weight:450}
+ .filters button{padding-inline:9px;white-space:nowrap;font-size:12px}
+ .pin span,.pin b{translate:0 var(--lift)}
+ .pin:after{content:"";position:absolute;inset:17px auto auto 18px;width:var(--length);height:1px;background:#a0a9ef;transform-origin:left;transform:rotate(var(--angle));pointer-events:none;z-index:-1}
+ .pin.dense span{width:29px;height:29px;margin:3.5px}
+ .pin.dense span svg{width:16px}
+ .pin.dense b{background:#090916ba;top:33px;font-size:10px;height:15px;width:46px;margin-left:-5px;white-space:nowrap}
+ .pin.dense:hover b,.pin.dense.target b{font-size:13px;background:#131436;width:66px;margin-left:-15px}
+ .pin.target{z-index:3000!important}
+ @media(max-width:410px){.filters button{padding-inline:5px}}
+ .pin.leaflet-interactive,.floating{pointer-events:none}.pin.leaflet-interactive span,.pin.leaflet-interactive b,.floating button{pointer-events:auto}</style>
   <header>
     <div class="wrap">
       <button class="brand" onclick="go(0)">
@@ -668,4 +681,5 @@
   <script src="shell.js"></script>
   <script src="client.js"></script>
 </html>
+
 
