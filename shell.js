@@ -66,7 +66,7 @@ function bindDrawer() {
   };
 }
 function navBar() {
-  return ["نقشه", "هم‌سلیقه", "ثبت کد", "جوایز", "حساب"]
+  return ["نقشه", "دَم‌ساز", "ثبت کد", "جوایز", "حساب"]
     .map((t, j) => {
       const n = [0, 5, -1, 2, 4][j];
       return `<button class="${j===1&&duo.freshWeek()?"newWeek ":""}${j === 2 ? "scan" : page === n ? "active" : ""}" onclick="${j === 2 ? "checkin()" : j===1 ? "duo.home()" : "go(" + n + ")"}"><span>${icon(["map", "users", "scan-line", "gift", "user-round"][j])}</span>${t}</button>`;
@@ -88,7 +88,7 @@ function sheet() {
 }
 function discover() {
   return `<div class="atlas"><div id="map" dir="ltr"></div>
-${shown().length ? '<button class="radar" onclick="radar()">' + icon("shuffle") + " کجا بریم؟</button>" : ""}<div class="floating"><button class="location" onclick="map.fitCafes();switchSheet('half')">${icon("map-pin")} مراغه <small>فنجون${s.local ? " · تمرینی" : ""}</small></button><button aria-label="جستجوی کافه" onclick="searchCafe()">${icon("search")}</button></div>${sheet()}</div>`;
+${shown().length ? '<button class="radar" onclick="radar()">' + icon("shuffle") + " کجا بریم؟</button>" : ""}<div class="floating"><button class="location" onclick="map.fitCafes();switchSheet('half')">${icon("map-pin")} مراغه <small>فنجون${s.local ? " · تمرینی" : ""}</small></button><button class="paletteShortcut" aria-label="ظاهر فنجون" onclick="look.show()">${icon("palette")}</button><button aria-label="جستجوی کافه" onclick="searchCafe()">${icon("search")}</button></div>${sheet()}</div>`;
 }
 function searchCafe() {
   popup(

@@ -165,7 +165,7 @@ const duo = (() => {
     return r.ids.filter((i) => r.a.includes(i) && r.b.includes(i));
   }
   function frame(content) {
-    return `<div class="duo"><div class="row duohead"><h2>${icon("coffee")} هم‌سلیقه</h2>${stage === "home" ? "<small>مراغه · هر شنبه، یک دور تازه</small>" : '<button onclick="duo.home()">بازگشت ' + icon("arrow-left") + "</button>"}</div>${content}</div>`;
+    return `<div class="duo"><div class="row duohead"><h2>${icon("coffee")} دَم‌ساز</h2>${stage === "home" ? "<small>مراغه · هر شنبه، یک دور تازه</small>" : '<button onclick="duo.home()">بازگشت ' + icon("arrow-left") + "</button>"}</div>${content}</div>`;
   }
   function freshWeek() {
     const list = historyList();
@@ -181,12 +181,12 @@ const duo = (() => {
     const items = historyList(),
       w = week(),
       completed = items.filter((r) => r.b.length);
-    return frame(`<section class="cosmos">${cheers()}<h1>سلیقه‌تون یکیه؟</h1>
+    return frame(`<section class="pairCard">${cheers()}<h1>کجا با هم دَم‌ساز می‌شین؟</h1>
    <p>هر کدومتون از ${num(Math.min(5, cafes.length))} کافه، ۳ تا رو انتخاب کنین. بعد ببینین کجا رو هر دوتون دوست دارین.</p>
    <button class="primary" onclick="duo.begin()">${icon("coffee")} ${freshWeek() ? "دور تازه این هفته" : "شروع بازی دونفره"}</button>
    <small>با لینک دعوت یا روی همین گوشی · بدون خرید</small></section>
    <div class="row duolabel"><h3>بازی‌های من</h3><small>${num(new Set(completed.map((r) => r.w)).size)} هفته بازی</small></div>
-   ${items.map((r, j) => `<button class="savedOrbit" onclick="duo.reopen(${j})">${shop(r.b.length ? overlap(r)[0] : 1)}<span>${r.b.length ? "کافه " + cafes[r.place ?? overlap(r)[0]] : "دعوت آماده ارسال"}<small>${r.at ? formatDate(r.at) : "هفتهٔ " + dateLabel(r.w)} · ${r.b.length ? num(overlap(r).length) + " انتخاب مشترک" : "مشاهده لینک"}</small></span>${icon("chevron-left")}</button>`).join("") || '<p class="hint">هنوز با کسی بازی نکردی. از همین هفته شروع کن.</p>'}
+   ${items.map((r, j) => `<button class="savedGame" onclick="duo.reopen(${j})">${shop(r.b.length ? overlap(r)[0] : 1)}<span>${r.b.length ? "کافه " + cafes[r.place ?? overlap(r)[0]] : "دعوت آماده ارسال"}<small>${r.at ? formatDate(r.at) : "هفتهٔ " + dateLabel(r.w)} · ${r.b.length ? num(overlap(r).length) + " انتخاب مشترک" : "مشاهده لینک"}</small></span>${icon("chevron-left")}</button>`).join("") || '<p class="hint">هنوز با کسی بازی نکردی. از همین هفته شروع کن.</p>'}
    <small class="note">${storageOK ? "۱۶ دعوت و نتیجه آخر توی همین مرورگر می‌مونن. روی گوشی مشترک می‌تونی سابقه رو پاک کنی." : "ذخیره‌سازی مرورگر غیرفعاله. لینک رو برای خودت نگه دار."}</small>
    ${items.length ? '<button onclick="duo.erase()">پاک کردن سابقه این بازی</button>' : ""}`);
   }
@@ -239,7 +239,7 @@ const duo = (() => {
     go(5);
   }
   function invite() {
-    return frame(`<section class="cosmos">${cheers()}<h1>نوبت دوستته!</h1>
+    return frame(`<section class="pairCard">${cheers()}<h1>نوبت دوستته!</h1>
    <p>لینک رو بفرست تا دوستت هم ۳ کافه انتخاب کنه و نتیجه رو برات بفرسته.</p>
    <button class="primary" onclick="duo.share()">${icon("send")} فرستادن دعوت</button>
    <button class="secondary" onclick="duo.pass()">${icon("smartphone")} نوبتی با همین گوشی</button>
@@ -366,8 +366,8 @@ const duo = (() => {
   function result() {
     const matches = overlap(round),
       i = matches[index];
-    return frame(`<section class="cosmos reveal"><div class="skybox">${cheers(true)}</div>
-   <div role="status"><strong>سلیقه‌تون یکیه! · ${num(matches.length)} انتخاب مشترک</strong>
+    return frame(`<section class="pairCard reveal"><div class="duoArt">${cheers(true)}</div>
+   <div role="status"><strong>دَم‌ساز شدین! · ${num(matches.length)} انتخاب مشترک</strong>
    <h1>کافه ${cafes[i]}</h1><p>${areas[i]} · ${schedule(i).text}</p></div>
    ${matches.length > 1 ? `<div class="matches">${matches.map((m, j) => `<button aria-pressed="${index === j}" onclick="duo.pick(${j})">${cafes[m]}</button>`).join("")}</div>` : ""}
    ${proposed() ? `<div class="planInfo">${proposed() < Date.now() ? "قرار گذشته" : "زمان پیشنهادی"} · ${formatDate(proposed())}<button onclick="duo.calendar()">${icon("calendar-plus")} ذخیره در تقویم</button></div>` : ""}
@@ -422,7 +422,7 @@ const duo = (() => {
   function erase() {
     popup(
       "پاک کردن سابقه",
-      '<p>فقط دعوت‌ها و نتیجه‌های هم‌سلیقه در این مرورگر پاک می‌شن. لینک‌های ارسال‌شده همچنان کار می‌کنن.</p><button class="primary" onclick="duo.clear()">پاک کن</button>',
+      '<p>فقط دعوت‌ها و نتیجه‌های دَم‌ساز در این مرورگر پاک می‌شن. لینک‌های ارسال‌شده همچنان کار می‌کنن.</p><button class="primary" onclick="duo.clear()">پاک کن</button>',
     );
   }
   function share() {
@@ -436,10 +436,10 @@ const duo = (() => {
     const text = at
       ? "پیشنهاد قرار در کافه " + cafes[chosen] + " · " + formatDate(at)
       : done
-        ? "انتخاب هر دومون! بریم کافه " + cafes[chosen] + "؟"
+        ? "دَم‌ساز شدیم! بریم کافه " + cafes[chosen] + "؟"
         : "از بین این کافه‌های مراغه ۳ تا انتخاب کن تا ببینیم کدوم رو هر دومون دوست داریم!";
     popup(
-      done ? "فرستادن نتیجه" : "دعوت به هم‌سلیقه",
+      done ? "فرستادن نتیجه" : "دعوت به دَم‌ساز",
       `<p>${text}</p>
    ${navigator.share ? '<button class="primary" id="nativeShare">اشتراک‌گذاری</button>' : ""}
    <label>لینک ${done ? "نتیجه" : "دعوت"}<input id="duoURL" dir="ltr" readonly /></label>
@@ -484,8 +484,8 @@ const duo = (() => {
       c.width = 1080;
       c.height = 1920;
       const g = c.getContext("2d");
-      g.fillStyle='#ffe4b9';g.fillRect(0,0,c.width,c.height)
-g.fillStyle='#b12830';for(let j=0;j<20;j++){g.fillRect(j*54,j%2*54,54,54);g.fillRect(j*54,1812+j%2*54,54,54)}
+      g.fillStyle=look.current()[5];g.fillRect(0,0,c.width,c.height)
+g.fillStyle=look.current()[3];for(let j=0;j<20;j++){g.fillRect(j*54,j%2*54,54,54);g.fillRect(j*54,1812+j%2*54,54,54)}
 g.drawImage(img, -60, 400, 1200, 720);
       g.textAlign = "center";
       g.direction = "rtl";
@@ -494,15 +494,15 @@ g.drawImage(img, -60, 400, 1200, 720);
         g.font = "800 " + size + "px v";
         g.fillText(txt, 540, y, 960);
       }
-      line("فنجون  ✦  هم‌سلیقه", 285, 61, "#a3272a");
-      line("انتخاب هر دومون!", 1190, 76, "#a3272a");
-      line(title, 1350, 120, "#382123");
-      line(caption, 1480, 50, "#603b34");
-      line("F E N J U N", 1680, 37, "#a3272a");
+      line("فنجون  ✦  دَم‌ساز", 285, 61, look.current()[3]);
+      line("دَم‌ساز شدیم!", 1190, 76, look.current()[3]);
+      line(title, 1350, 120, look.current()[3]);
+      line(caption, 1480, 50, look.current()[3]);
+      line("F E N J U N", 1680, 37, look.current()[3]);
       const png = c.toDataURL("image/png");
       popup(
-        "استوری هم‌سلیقه",
-        '<img class="story" alt="کارت نتیجه هم‌سلیقه"><a class="downloadStory" download="Fenjun.png">ذخیره تصویر</a>',
+        "استوری دَم‌ساز",
+        '<img class="story" alt="کارت نتیجه دَم‌ساز"><a class="downloadStory" download="Fenjun.png">ذخیره تصویر</a>',
       );
       $(".story").src = png;
       $(".downloadStory").href = png;

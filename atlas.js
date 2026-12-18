@@ -45,15 +45,15 @@ function drawMap() {
       '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
     )
     .addTo(map);
+  map.roads=[];
   streets.forEach((lines, i) => {
     const style = {
       interactive: false,
-      color: ["#475443", "#63958e", "#4b3636", "#775453"][i],
+      color:look.road(i),
       weight: [1, 6, 1.4, 3.2][i],
       fillOpacity: 0.85,
     };
-    if (i === 0) lines.forEach((l) => L.polygon(l, style).addTo(map));
-    else L.polyline(lines, style).addTo(map);
+    const add=line=>map.roads.push({line:line.addTo(map),type:i}); if(i===0)lines.forEach(l=>add(L.polygon(l,style)));else add(L.polyline(lines,style));
   });
   function label(pos, t) {
     L.marker(pos, {

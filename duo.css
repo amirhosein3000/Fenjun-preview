@@ -24,7 +24,7 @@
   color: #bebbe2;
   padding-inline: 0;
 }
-.cosmos {
+.pairCard {
   position: relative;
   background:
     radial-gradient(ellipse at 60% 19%, #40206c66, transparent 65%),
@@ -35,28 +35,28 @@
   padding: 0 20px 19px;
   overflow: hidden;
 }
-.sky {
+.cupPair {
   width: calc(100% + 40px);
   margin: 0 -20px;
   max-height: 300px;
 }
-.cosmos h1,
+.pairCard h1,
 .duotext h1 {
   font-size: clamp(23px, 6.1vw, 32px);
   line-height: 1.55;
   letter-spacing: normal;
 }
-.cosmos h1 {
+.pairCard h1 {
   margin-top: -4px;
 }
-.cosmos p,
+.pairCard p,
 .duotext p {
   font-size: 15px;
   line-height: 1.85;
   color: #d4d1e8;
   margin: 6px auto 16px;
 }
-.cosmos > small,
+.pairCard > small,
 .note {
   display: block;
   color: #a6a4c7;
@@ -88,7 +88,7 @@
   margin-top: 24px;
   margin-bottom: 8px;
 }
-.savedOrbit,
+.savedGame,
 .choices button {
   display: flex;
   align-items: center;
@@ -99,18 +99,18 @@
   text-align: right;
   font-size: 17px;
 }
-.savedOrbit {
+.savedGame {
   border-bottom: 1px solid #26243b;
   border-radius: 0;
 }
-.savedOrbit small,
+.savedGame small,
 .choices small {
   display: block;
   color: #a8acc9;
   font-size: 12px;
   font-weight: 500;
 }
-.savedOrbit > svg,
+.savedGame > svg,
 .choiceMark {
   margin-inline-start: auto;
 }
@@ -241,8 +241,8 @@
   .reveal .t1 {
     animation-name: joinB;
   }
-  .reveal .nova {
-    animation: starlight 1.4s both;
+  .reveal .heartPop {
+    animation: clink 1.4s both;
   }
   .reveal [role="status"] {
     animation: discoverPair 0.55s 0.52s both;
@@ -274,7 +274,7 @@
       transform: none;
     }
   }
-  @keyframes starlight {
+  @keyframes clink {
     0%,
     30% {
       transform: scale(0.05);
@@ -449,7 +449,7 @@ small,
 .panel p,
 .duotext p,
 dialog p,
-.savedOrbit small,
+.savedGame small,
 .choices small,
 .duohead small,
 .duohead button,
@@ -457,7 +457,7 @@ dialog p,
   color: #74504a;
 }
 .card,
-.savedOrbit,
+.savedGame,
 .actions button + button,
 #matches button + button,
 .listing {
@@ -487,7 +487,7 @@ button:hover,
 .pass button,
 .mission,
 .gold,
-.cosmos,
+.pairCard,
 .reveal {
   color: #321e21;
   background: #ffda8b;
@@ -530,19 +530,19 @@ button:hover,
   max-height: 230px;
 }
 .mission p,
-.cosmos p,
-.cosmos > small,
+.pairCard p,
+.pairCard > small,
 .duotools button,
 .planInfo,
 .planInfo button {
   color: #51302b;
 }
 .mission h1,
-.cosmos h1 {
+.pairCard h1 {
   font-weight: 950;
 }
 .primary,
-.cosmos .primary,
+.pairCard .primary,
 .gold .primary,
 .pending,
 .primary:hover,
@@ -552,7 +552,7 @@ button.primary:hover {
   color: #fff9ef;
   box-shadow: none;
 }
-.cosmos,
+.pairCard,
 .reveal {
   background: #ffe5ba;
 }
@@ -643,7 +643,7 @@ dialog .cafeMark {
   .reveal .t1 {
     animation-name: toastRight;
   }
-  .reveal .nova {
+  .reveal .heartPop {
     animation: love 0.95s both;
     transform-origin: 0 42px;
   }
@@ -725,4 +725,364 @@ nav button:hover {
 .newWeek span:after {
   background: #ffcb6e;
   box-shadow: none;
+}
+
+/* Appearance settings */
+body {
+  --paper: var(--sheet);
+  --ice: var(--fg);
+  --edge: color-mix(in srgb, var(--fg) 20%, var(--sheet));
+  --soft: color-mix(in srgb, var(--hero) 50%, var(--sheet));
+  background: var(--page);
+  color: var(--fg);
+}
+[data-night="true"] body {
+  color-scheme: dark;
+}
+body
+  :is(
+    header,
+    nav,
+    .atlas,
+    .floating button,
+    .recenter,
+    .leaflet-control-zoom a
+  ) {
+  background: var(--bar);
+  color: #fff;
+}
+body
+  :is(
+    .brand,
+    .brand svg,
+    nav .active,
+    nav .scan,
+    .floating svg,
+    .recenter svg,
+    .floating small
+  ) {
+  color: var(--highlight);
+}
+body nav .scan span {
+  background: var(--cta);
+  color: var(--oncta);
+  border-color: var(--bar);
+}
+body nav .active span {
+  background: #ffffff16;
+}
+body :is(.drawer, dialog, .panel, .pick, input, select) {
+  background: var(--sheet);
+  color: var(--fg);
+  border-color: var(--edge);
+}
+body
+  :is(
+    .card,
+    .savedGame,
+    .actions button + button,
+    #matches button + button,
+    .listing
+  ) {
+  border-color: var(--edge);
+}
+body
+  :is(
+    small,
+    .note,
+    .muted,
+    .card .visit small,
+    .visit small small,
+    .hint,
+    .panel p,
+    .duotext p,
+    dialog p,
+    .savedGame small,
+    .choices small,
+    .duohead small,
+    .duohead button,
+    .refs a,
+    .card button:not(.visit)
+  ) {
+  color: var(--muted);
+}
+body
+  :is(
+    .filters button,
+    .secondary,
+    .downloadStory,
+    .choices button,
+    .matches button,
+    .planInfo,
+    .practice,
+    dialog .practice,
+    .pending,
+    .token,
+    .savedDeal,
+    .duo button:disabled
+  ) {
+  background: var(--soft);
+  color: var(--fg);
+  border-color: var(--edge);
+}
+body
+  :is(
+    .filters .active,
+    .filters button:hover,
+    .matches button[aria-pressed="true"],
+    .mapOpt[aria-pressed="true"]
+  ) {
+  background: var(--bar);
+  color: white;
+}
+body
+  :is(
+    .card:hover,
+    .card.focus,
+    .duo .choices button[aria-pressed="true"],
+    .duo .choices button:hover,
+    .actions button:hover
+  ) {
+  background: var(--soft);
+  border-color: var(--fg);
+}
+body
+  :is(.pass button, .pass button:hover, .mission, .gold, .pairCard, .reveal) {
+  color: var(--fg);
+  background: var(--hero);
+  border-color: var(--fg);
+  box-shadow: 0 3px var(--bar);
+}
+body
+  :is(
+    .mission .row h2,
+    .pass .summary small,
+    .pass button > svg,
+    .duohead svg,
+    .directions,
+    .duoLink,
+    .duotext small,
+    .sale,
+    .gold h1,
+    .gold .row b,
+    .gold h2 svg,
+    .mission b,
+    .mission h2 svg,
+    .chosen small,
+    .mission p,
+    .pairCard p,
+    .pairCard > small,
+    .duotools button,
+    .planInfo button,
+    .reveal strong
+  ) {
+  color: var(--fg);
+}
+body
+  :is(
+    .primary,
+    .primary:hover,
+    button.primary:hover,
+    .pairCard .primary,
+    .reveal .primary,
+    .gold .primary,
+    .choices [aria-pressed="true"] .choiceMark,
+    .segments .lit,
+    .gold .lit,
+    #themeSample span
+  ) {
+  background: var(--cta);
+  color: var(--oncta);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent);
+}
+body .radar,
+body .radar:hover {
+  background: var(--highlight);
+  color: var(--bar);
+}
+body .duo #submitPicks {
+  box-shadow: 0 0 0 5px var(--page);
+}
+body .duo #submitPicks:disabled {
+  background: var(--edge);
+  color: var(--muted);
+}
+body #map {
+  background: var(--bar);
+}
+body .pin span,
+body .pin:before {
+  background: var(--cta);
+  color: var(--oncta);
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 4px #ffffff20;
+}
+body .pin.target span,
+body .pin.collected span {
+  background: var(--highlight);
+  color: var(--bar);
+  border-color: white;
+}
+body .pin.target span {
+  outline: 4px solid white;
+}
+[data-lightmap="true"] #map {
+  background: #e2dacf;
+}
+[data-lightmap="true"] .place {
+  color: #544636;
+  text-shadow: 0 1px 3px white;
+}
+[data-night="true"] :is(.open, .visit small.open) {
+  color: #9bedc3;
+}
+body button:not(.primary):hover {
+  filter: brightness(0.95);
+}
+body .designer button:hover,
+body .duotools button:hover {
+  background: var(--soft);
+  color: var(--fg);
+}
+.paletteShortcut {
+  margin-right: auto;
+}
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.swatch {
+  border: 1.5px solid var(--edge);
+  flex-direction: column;
+  position: relative;
+  font-size: 14px;
+  padding: 7px;
+  gap: 4px;
+}
+.swatch[aria-pressed="true"] {
+  border-color: var(--fg);
+  background: var(--soft);
+}
+.swatch span {
+  height: 36px;
+  width: 100%;
+  border-radius: 8px;
+}
+.swatch .lucide {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 11px;
+  background: white;
+  color: black;
+  border-radius: 20px;
+  padding: 2px;
+  stroke-width: 3;
+}
+.swatch[aria-pressed="true"] .lucide {
+  display: block;
+}
+#themeSample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--hero);
+  border-radius: 17px;
+  margin-top: 12px;
+  padding: 8px;
+}
+#themeSample .cupPair {
+  margin: 0;
+  width: 54%;
+  max-height: 105px;
+}
+#themeSample b {
+  font-size: 21px;
+  display: block;
+  text-align: center;
+}
+#themeSample span {
+  display: block;
+  border-radius: 11px;
+  padding: 6px 12px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.colorRow,
+.designActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  gap: 8px;
+}
+.colorRow {
+  border-top: 1px solid var(--edge);
+  padding: 9px 0;
+  margin: 0;
+}
+.colorRow input {
+  width: 75px;
+  height: 40px;
+  padding: 2px;
+  margin: 0;
+  cursor: pointer;
+}
+.colorRow button {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 17px;
+}
+#themeInfo {
+  font-size: 13px;
+  margin: 5px 0;
+}
+.designActions button {
+  margin: 0;
+  font-size: 14px;
+  padding: 8px;
+  width: auto;
+  flex: 1;
+}
+dialog:has(.designer) {
+  max-height: 94dvh;
+  padding: 18px;
+}
+@media (min-width: 761px) {
+  .floating .paletteShortcut {
+    margin: 0;
+  }
+  .floating {
+    gap: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .floating {
+    gap: 6px;
+  }
+  .floating button {
+    padding: 9px;
+  }
+}
+
+body .designer .swatch[aria-pressed="true"] {
+  border-color: var(--fg);
+}
+body .designer .swatch[aria-pressed="true"] span {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+body .designer .mapOpt[aria-pressed="true"] {
+  background: var(--bar);
+  color: white;
+}
+body .designer .primary:hover {
+  color: var(--oncta);
+  background: var(--cta);
+}
+.handle span {
+  background: var(--muted);
 }

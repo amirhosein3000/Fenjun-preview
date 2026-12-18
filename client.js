@@ -292,7 +292,7 @@ const directory=[
 ;
 // Browser-only simulation. The service never loads this module.
 function account(){
- return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای گرفتن قهوه رایگان، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، خریدها از نو شروع می‌شن. سابقه هم‌سلیقه جداست.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
+ return '<h1>فنجون</h1>'+practice()+'<button class="secondary" onclick="look.show()"><i data-lucide="palette"></i>ظاهر فنجون</button><section class="panel actions"><p>برای گرفتن قهوه رایگان، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، خریدها از نو شروع می‌شن. سابقه دَم‌ساز جداست.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
 }
 function like(i){
  s.likes=s.likes.includes(i)?s.likes.filter(x=>x!==i):[...s.likes,i]
