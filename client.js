@@ -36,7 +36,7 @@ function render() {
   }
   document.body.classList.toggle("explore", page === 0);
   $("nav").innerHTML = navBar();
-  $("main").innerHTML = [discover, challenge, wallet, business, account][
+  $("main").innerHTML = [discover, challenge, wallet, business, account, duo.screen][
     page
   ]();
   if (page === 0) {
@@ -77,14 +77,14 @@ function details(i) {
   popup(
     "کافه " + cafes[i],
     shop(i) +
-      `<small>مراغه، ${areas[i]}</small>${directions(i)}${listing(i)}${practice()}<h3>${deal(i)}</h3>${can ? `<p>حداقل خرید ۱۲۰ هزار تومان. پیش از پرداخت کد را به صندوق‌دار نشان بده. با تأیید تخفیف، خریدت هم ثبت می‌شه.</p><button class="primary" onclick="claim(${i},'deal')">کد تخفیف</button>` : ""}${visited(i) ? "" : `<button onclick="checkin(${i})">ثبت خرید بدون تخفیف</button>`}`,
+      `<small>مراغه، ${areas[i]}</small>${directions(i)}${listing(i)}${practice()}<h3>${deal(i)}</h3>${can ? `<p>حداقل خرید ۱۲۰ هزار تومان. پیش از پرداخت کد را به صندوق‌دار نشان بده. با تأیید تخفیف، خریدت هم ثبت می‌شه.</p><button class="primary" onclick="claim(${i},'deal')">کد تخفیف</button>` : ""}${visited(i) ? "" : `<button onclick="checkin(${i})">ثبت خرید بدون تخفیف</button>`}<button class="duoLink" onclick="duo.begin(${i})">${icon("users")} این کافه رو به بازی اضافه کن</button>`,
   );
 }
 function wallet() {
   if (!s.logged) return account();
   if (s.admin) return business();
   const active = s.pending.filter((c) => c.expires > Date.now());
-  return `<h1>جوایز من</h1><section class="panel">مجموع صرفه‌جویی<div class="sale">${cash(s.history.reduce((a, c) => a + c.value, 0))}</div><button onclick="go(2)">تازه‌سازی</button></section>
+  return `<div class="row"><h1>جوایز من</h1><button onclick="go(1)">${icon("orbit")}مدار من</button></div><section class="panel">مجموع صرفه‌جویی<div class="sale">${cash(s.history.reduce((a, c) => a + c.value, 0))}</div><button onclick="go(2)">تازه‌سازی</button></section>
  ${active.map((c) => `<button class="pending" onclick="claim(${c.shop},'${c.kind}')">نمایش کد فعال · ${cafes[c.shop]}</button>`).join("")}
  <section class="panel"><h2>${s.local?"قهوه رایگان نمایشی":"قهوه مهمان "+cafes[0]}</h2><p>یک قهوه ۱۲۰ هزار تومانی بعد از خرید از ۳ کافه متفاوت، در سفارش جداگانه · یک بار برای هر مشتری</p>${s.free ? "تحویل شد" : pending(0, "gift") ? "کد فعال است" : !s.left ? "ظرفیت تکمیل شده" : ready() ? '<button class="primary" onclick="claim(0,&quot;gift&quot;)">دریافت کد جایزه</button>' : num(3 - s.visits.length) + " کافه باقی مانده"}</section>
  <section class="panel"><h2>تاریخچه</h2>${s.history.map((c) => `<p>${cafes[c.shop]} · ${cash(c.value)} · ${new Date(c.done).toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}</p>`).join("") || "هنوز جایزه‌ای دریافت نکرده‌ای."}</section>`;
@@ -92,7 +92,7 @@ function wallet() {
 function challenge() {
   return (
     hero() +
-    `<section class="panel"><h2>جایزه این مدار</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی ${s.local?"در نسخه نمایشی":"به میزبانی "+cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("sparkles")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
+    `<button class="secondary" onclick="duo.home()">${icon("users")}کافه بعدی رو با رفیقم پیدا کنم</button><section class="panel"><h2>جایزه این مدار</h2><p>سه کافه متفاوت، یک قهوه ۱۲۰ هزار تومانی ${s.local?"در نسخه نمایشی":"به میزبانی "+cafes[0]}. ظرفیت فعلی ${num(s.left)} قهوه است. تا زمان صدور کد جایزه رزرو نمی‌شود.</p>${s.visits.map((i) => `<button onclick="details(${i})">${icon("sparkles")}${cafes[i]}</button>`).join("")}</section>${cafes.map((_, i) => (visited(i) ? "" : card(i))).join("")}`
   );
 }
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -356,7 +356,7 @@ const directory=[
 ;
 // Browser-only simulation. The service never loads this module.
 function account(){
- return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای روشن کردن ستاره‌ها، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، همه‌چیز از نو شروع می‌شود.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
+ return '<h1>فنجون</h1>'+practice()+'<section class="panel actions"><p>برای روشن کردن ستاره‌ها، از سه کافه متفاوت خرید آزمایشی ثبت کن. با بارگذاری دوباره، خریدها از نو شروع می‌شن. سابقه هم‌مدار جداست.</p><button onclick="go(0);setFilter(2)">ذخیره‌ها</button><button onclick="location.reload()">شروع دوباره</button></section>'
 }
 function like(i){
  s.likes=s.likes.includes(i)?s.likes.filter(x=>x!==i):[...s.likes,i]
@@ -386,4 +386,4 @@ function deliver(shop,gift){
 function business(){return account()}
 for(const v of directory){cafes.push(v.name);coords.push(v.coords);areas.push(v.area)}
 s={local:true,logged:true,likes:[],visits:[],history:[],pending:[],free:false,left:10,offers:directory.map((v,i)=>({...v,discount:[30,20,25,40][i%4],left:10}))}
-go(0)
+if(!duo.route())go(0)

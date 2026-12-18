@@ -1,0 +1,350 @@
+.duo {
+  max-width: 570px;
+  margin: auto;
+  padding-bottom: 24px;
+}
+.duohead,
+.duolabel {
+  margin: 12px 0 17px;
+}
+.duohead h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 23px;
+}
+.duohead svg,
+.duotext small {
+  color: var(--ice);
+}
+.duohead button,
+.duohead small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #bebbe2;
+  padding-inline: 0;
+}
+.cosmos {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 60% 19%, #40206c66, transparent 65%),
+    linear-gradient(165deg, #11142f, #201636 58%, #131224);
+  border: 1px solid #47406b;
+  border-radius: 26px;
+  text-align: center;
+  padding: 0 20px 19px;
+  overflow: hidden;
+}
+.sky {
+  width: calc(100% + 40px);
+  margin: 0 -20px;
+  max-height: 300px;
+}
+.cosmos h1,
+.duotext h1 {
+  font-size: clamp(23px, 6.1vw, 32px);
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+.cosmos h1 {
+  margin-top: -4px;
+}
+.cosmos p,
+.duotext p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #d4d1e8;
+  margin: 6px auto 16px;
+}
+.cosmos > small,
+.note {
+  display: block;
+  color: #a6a4c7;
+  font-size: 13px;
+  margin: 12px 0 0;
+  line-height: 1.9;
+}
+.duo .primary,
+.secondary,
+.downloadStory {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.secondary,
+.downloadStory {
+  margin-top: 12px;
+  background: #23223e;
+  color: #e5e0ff;
+  text-decoration: none;
+}
+.duolabel {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+.savedOrbit,
+.choices button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  text-align: right;
+  font-size: 17px;
+}
+.savedOrbit {
+  border-bottom: 1px solid #26243b;
+  border-radius: 0;
+}
+.savedOrbit small,
+.choices small {
+  display: block;
+  color: #a8acc9;
+  font-size: 12px;
+  font-weight: 500;
+}
+.savedOrbit > svg,
+.choiceMark {
+  margin-inline-start: auto;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.choices button {
+  background: #121528;
+  border: 1px solid #2d304a;
+  padding: 7px 14px;
+}
+.choices [aria-pressed="true"] {
+  border-color: #5cd9cc;
+  background: #112533;
+}
+.choiceMark {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #545375;
+  border-radius: 50%;
+  color: transparent;
+  flex-shrink: 0;
+}
+[aria-pressed="true"] .choiceMark {
+  background: var(--ice);
+  color: #082024;
+  border: 0;
+}
+.duo button:disabled {
+  background: #252740;
+  color: #acaacc;
+  cursor: default;
+}
+#submitPicks {
+  position: sticky;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 0 0 6px #090a16;
+}
+.reveal {
+  border-color: #825482;
+  background:
+    radial-gradient(ellipse at 60% 21%, #69275273, transparent 66%),
+    linear-gradient(#1b1434, #15132b);
+}
+.reveal strong {
+  font-size: 16px;
+  color: #ffc6ab;
+}
+.reveal h1 {
+  font-size: 34px;
+  margin: 3px 0;
+}
+.reveal .primary {
+  background: linear-gradient(120deg, #ffb38f, #ffaccd);
+  color: #23122a;
+}
+.matches,
+.duotools {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px auto 18px;
+}
+.matches button {
+  padding: 5px 16px;
+  background: #342549;
+  border: 1px solid #ffffff24;
+  border-radius: 40px;
+}
+.matches [aria-pressed="true"] {
+  background: #ffbb9b;
+  color: #221433;
+}
+.duotools {
+  margin-bottom: 0;
+}
+.duotools button {
+  font-size: 14px;
+  padding: 8px;
+  color: #ebe3ff;
+}
+.story {
+  display: block;
+  width: min(270px, 75%);
+  max-height: 57dvh;
+  object-fit: contain;
+}
+.duoLink {
+  color: var(--ice);
+  display: flex;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  #submitPicks {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .duohead h2 {
+    font-size: 21px;
+  }
+}
+@media (max-height: 705px) {
+  .choices button {
+    min-height: 54px;
+    padding-block: 2px;
+  }
+  .duotext p {
+    font-size: 13px;
+    margin: 3px 0 12px;
+  }
+  .duohead {
+    margin: 4px 0 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .twin {
+    animation: drifting 6s ease-in-out infinite;
+  }
+  .t1 {
+    animation-delay: -3s;
+  }
+  .reveal .twin {
+    animation: joinA 1.15s cubic-bezier(0.15, 0.55, 0.3, 1) both;
+  }
+  .reveal .t1 {
+    animation-name: joinB;
+  }
+  .reveal .nova {
+    animation: starlight 1.4s both;
+  }
+  .reveal [role="status"] {
+    animation: discoverPair 0.55s 0.52s both;
+  }
+  @keyframes drifting {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes joinA {
+    from {
+      transform: translate(-130px, 50px);
+    }
+    60% {
+      transform: translate(6px, -3px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes joinB {
+    from {
+      transform: translate(130px, -50px);
+    }
+    60% {
+      transform: translate(-6px, 3px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes starlight {
+    0%,
+    30% {
+      transform: scale(0.05);
+      opacity: 0.2;
+    }
+    56% {
+      transform: scale(1.5);
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes discoverPair {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.planInfo {
+  background: #ffcbab17;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #ffdfcd;
+}
+.planInfo button {
+  display: flex;
+  margin: auto;
+  color: var(--ice);
+}
+.duotools {
+  gap: 4px;
+  justify-content: space-evenly;
+}
+.duotools button {
+  font-size: 13px;
+  gap: 4px;
+  padding-inline: 3px;
+}
+.duotools svg {
+  width: 17px;
+}
+.reveal.still * {
+  animation: none;
+}
+@media (max-width: 380px) {
+  .duotools button {
+    flex-direction: column;
+  }
+}
+
+.newWeek span {
+  position: relative;
+}
+.newWeek span:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ffb29c;
+  box-shadow: 0 0 10px #ff8e88;
+  position: absolute;
+  top: 2px;
+  right: -3px;
+  border-radius: 50%;
+}

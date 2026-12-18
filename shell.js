@@ -66,10 +66,10 @@ function bindDrawer() {
   };
 }
 function navBar() {
-  return ["نقشه", "مدار من", "ثبت کد", "جوایز", "حساب"]
+  return ["نقشه", "هم‌مدار", "ثبت کد", "جوایز", "حساب"]
     .map((t, j) => {
-      const n = [0, 1, -1, 2, 4][j];
-      return `<button class="${j === 2 ? "scan" : page === n ? "active" : ""}" onclick="${j === 2 ? "checkin()" : "go(" + n + ")"}"><span>${icon(["map", "orbit", "scan-line", "gift", "user-round"][j])}</span>${t}</button>`;
+      const n = [0, 5, -1, 2, 4][j];
+      return `<button class="${j===1&&duo.freshWeek()?"newWeek ":""}${j === 2 ? "scan" : page === n ? "active" : ""}" onclick="${j === 2 ? "checkin()" : j===1 ? "duo.home()" : "go(" + n + ")"}"><span>${icon(["map", "users", "scan-line", "gift", "user-round"][j])}</span>${t}</button>`;
     })
     .join("");
 }
